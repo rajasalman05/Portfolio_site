@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  (function() {
+    var saved = localStorage.getItem('theme');
+    if (saved === 'light') document.documentElement.setAttribute('data-theme', 'light');
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Developer Portfolio{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+   <canvas id="coding-flow-canvas"></canvas>
+    
+   <header class="navbar">
+  <a href="{% url 'index' %}" class="navbar__brand navbar__brand--rsn">
+  <span class="rsn-mark">RSN</span>
+  <span class="rsn-tagline">Portfolio<span>.</span></span>
+</a>
+  <nav class="navbar__links" id="navLinks">
+    {% block nav_links %}
+    <a href="{% url 'index' %}#top">Home</a>
+    <a href="{% url 'index' %}#about">About</a>
+    <a href="{% url 'index' %}#education">Education</a>
+    <a href="{% url 'index' %}#skills">Skills</a>
+    <a href="{% url 'blog_list' %}">Blog</a>
+    <a href="{% url 'index' %}#contact">Contact</a>
+    {% endblock %}
+  </nav>
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+    <span class="theme-toggle__icon">🌙</span>
+  </button>
+  <button class="navbar__menu" id="menuToggle" aria-label="Toggle menu">☰</button>
+</header>
+
+{% block content %}{% endblock %}
+
+<script src="{% static 'js/main.js' %}"></script>
+<script src="{% static 'js/matrix.js' %}"></script>
+<!-- WhatsApp Button -->
+<a href="https://wa.me/923710282405" class="whatsapp-btn" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+</a>
+</body>
+</html>

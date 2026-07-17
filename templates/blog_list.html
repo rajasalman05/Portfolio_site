@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Blog — {{ profile.full_name|default:"Developer" }}{% endblock %}
+
+{% block content %}
+<main>
+  <section class="section">
+    <h2 class="section__title">All <span>Posts</span></h2>
+    <div class="blog-grid">
+      {% for post in posts %}
+      <a href="{% url 'blog_detail' post.slug %}" class="blog-card">
+        {% if post.cover_image %}<div class="blog-card__image"><img src="{{ post.cover_image.url }}" alt="{{ post.title }}" loading="lazy"></div>{% endif %}
+        <div class="blog-card__body">
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.excerpt }}</p>
+          <span class="blog-card__date">{{ post.published_at|date:"d M Y" }}</span>
+        </div>
+      </a>
+      {% empty %}
+      <p class="empty-note">Abhi koi post published nahi hai. /admin/ se add karo.</p>
+      {% endfor %}
+    </div>
+  </section>
+  <footer class="footer">
+    <p><a href="{% url 'index' %}">← Back to portfolio</a></p>
+  </footer>
+</main>
+{% endblock %}
