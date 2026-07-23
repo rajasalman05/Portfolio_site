@@ -120,6 +120,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     padding: 10px 32px 20px;
   }
   .navbar__menu { display: block; }
+  .theme-toggle { margin-left: auto; }
 }
 
 /* ===========================================================
