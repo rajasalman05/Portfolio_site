@@ -35,18 +35,4 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     setInterval(draw, 35);
-
-    // Sirf width change pe resize karo (mobile address bar show/hide ignore karega)
-    let lastWidth = window.innerWidth;
-    let resizeTimeout;
-    window.addEventListener('resize', () => {
-        clearTimeout(resizeTimeout);
-        resizeTimeout = setTimeout(() => {
-            if (window.innerWidth !== lastWidth) {
-                lastWidth = window.innerWidth;
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            }
-        }, 200);
-    });
 });

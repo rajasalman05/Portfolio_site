@@ -458,7 +458,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 .btn--primary:hover { box-shadow: 0 8px 24px rgba(41, 182, 246, 0.35); }
 
-.whatsapp-btn { animation: waPulse 2.4s infinite; }
 @keyframes waPulse {
   0%   { box-shadow: 0 4px 10px rgba(0,0,0,0.3), 0 0 0 0 rgba(37, 211, 102, 0.5); }
   70%  { box-shadow: 0 4px 10px rgba(0,0,0,0.3), 0 0 0 14px rgba(37, 211, 102, 0); }
