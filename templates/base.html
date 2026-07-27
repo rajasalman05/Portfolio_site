@@ -10,14 +10,33 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{% block title %}Developer Portfolio{% endblock %}</title>
+
+<!-- Primary Meta Tags -->
+<title>{% block title %}Raja Salman Nadeem | Full-Stack Developer & UI/UX Designer{% endblock %}</title>
+<meta name="title" content="Raja Salman Nadeem | Full-Stack Developer & UI/UX Designer">
+<meta name="description" content="Portfolio of Raja Salman Nadeem – Full-Stack Python/Django Developer, WordPress Expert, UI/UX & Graphic Designer.">
+
+<!-- Open Graph / Facebook / WhatsApp -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rsnportfolio.site/">
+<meta property="og:title" content="Raja Salman Nadeem | Full-Stack Developer & UI/UX Designer">
+<meta property="og:description" content="Portfolio of Raja Salman Nadeem – Full-Stack Python/Django Developer, WordPress Expert, UI/UX & Graphic Designer.">
+<meta property="og:image" content="https://rsnportfolio.site/static/images/og-image.png">
+
+<!-- Twitter / X -->
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:url" content="https://rsnportfolio.site/">
+<meta property="twitter:title" content="Raja Salman Nadeem | Full-Stack Developer & UI/UX Designer">
+<meta property="twitter:description" content="Portfolio of Raja Salman Nadeem – Full-Stack Python/Django Developer, WordPress Expert, UI/UX & Graphic Designer.">
+<meta property="twitter:image" content="https://rsnportfolio.site/static/images/og-image.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
    <canvas id="coding-flow-canvas"></canvas>
-    
+   
    <header class="navbar">
   <a href="{% url 'index' %}" class="navbar__brand navbar__brand--rsn">
   <span class="rsn-mark">RSN</span>
