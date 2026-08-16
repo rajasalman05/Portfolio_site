@@ -1,5 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
+from django.core.mail import send_mail
+from django.conf import settings
 from .models import Profile, Skill, Project, Experience, Education, Post, ContactMessage
 
 
@@ -12,12 +14,47 @@ def index(request):
         message_text = request.POST.get('message', '').strip()
 
         if name and email and message_text:
+            # 1. Database me Message Save Karein
             ContactMessage.objects.create(
                 name=name, email=email, phone=phone, subject=subject, message=message_text
             )
-            messages.success(request, "Thanks! Your message has been sent successfully.")
+
+            # 2. Email Formatting
+            email_subject = f"[RSN Portfolio] New Message from {name}"
+            if subject:
+                email_subject += f" - {subject}"
+
+            email_body = f"""
+New Contact Form Submission from rsnportfolio.site
+==================================================
+
+Sender Name:  {name}
+Sender Email: {email}
+Phone Number: {phone if phone else 'N/A'}
+Subject:      {subject if subject else 'N/A'}
+
+Message:
+--------------------------------------------------
+{message_text}
+==================================================
+"""
+
+            # 3. Email Send Logic
+            try:
+                send_mail(
+                    subject=email_subject,
+                    message=email_body,
+                    from_email=settings.DEFAULT_FROM_EMAIL,
+                    recipient_list=['rajasalman044164@gmail.com'],
+                    fail_silently=False,
+                )
+                messages.success(request, "Thanks! Your message has been sent successfully.")
+            except Exception as e:
+                # Agar mail failure bhi ho, msg db me saved rehega
+                messages.success(request, "Thanks! Your message has been saved successfully.")
         else:
             messages.error(request, "Please fill in your name, email and message.")
+        
         return redirect('index')
 
     profile = Profile.objects.first()
