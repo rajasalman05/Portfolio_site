@@ -114,15 +114,12 @@ CLOUDINARY_STORAGE = {
 }
 
 # WhiteNoise + Cloudinary Storage Configuration
+# WhiteNoise + Cloudinary Storage Configuration
 WHITENOISE_MANIFEST_STRICT = False
 WHITENOISE_KEEP_ONLY_HASHED_FILES = False
 WHITENOISE_USE_FINDERS = True
 
-# Legacy Fallback Settings (for backward compatibility)
-STATICFILES_STORAGE = "whitenoise.storage.CompressedStaticFilesStorage"
-DEFAULT_FILE_STORAGE = "cloudinary_storage.storage.MediaCloudinaryStorage"
-
-# Django 4.2+ STORAGES System
+# Django 5.0+ Modern Storage Architecture
 STORAGES = {
     "default": {
         "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
