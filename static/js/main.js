@@ -1,26 +1,31 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-  /* ---- Dark/light theme toggle ---- */
-  const themeToggle = document.getElementById('themeToggle');
-  if (themeToggle) {
-    const icon = themeToggle.querySelector('.theme-toggle__icon');
-    const setIcon = () => {
-      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-      icon.textContent = isLight ? '☀️' : '🌙';
-    };
-    setIcon();
-    themeToggle.addEventListener('click', () => {
-      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-      if (isLight) {
-        document.documentElement.removeAttribute('data-theme');
-        localStorage.setItem('theme', 'dark');
-      } else {
-        document.documentElement.setAttribute('data-theme', 'light');
-        localStorage.setItem('theme', 'light');
-      }
-      setIcon();
-    });
-  }
+ /* ---- Dark/light theme toggle ---- */
+const themeToggle = document.getElementById('themeToggle');
+const themeThumbIcon = document.getElementById('themeThumbIcon');
+
+if (themeToggle && themeThumbIcon) {
+  const updateToggleUI = () => {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    themeThumbIcon.textContent = isLight ? '☀️' : '🌙';
+  };
+
+  updateToggleUI();
+
+  themeToggle.addEventListener('click', () => {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    
+    if (isLight) {
+      document.documentElement.removeAttribute('data-theme');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.documentElement.setAttribute('data-theme', 'light');
+      localStorage.setItem('theme', 'light');
+    }
+
+    updateToggleUI();
+  });
+}
 
   /* ---- Mobile nav menu toggle ---- */
   const menuToggle = document.getElementById('menuToggle');

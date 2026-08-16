@@ -39,9 +39,9 @@
    
    <header class="navbar">
   <a href="{% url 'index' %}" class="navbar__brand navbar__brand--rsn">
-  <span class="rsn-mark">RSN</span>
-  <span class="rsn-tagline">Portfolio<span>.</span></span>
-</a>
+    <span class="rsn-mark">RSN</span>
+    <span class="rsn-tagline">Portfolio<span>.</span></span>
+  </a>
   <nav class="navbar__links" id="navLinks">
     {% block nav_links %}
     <a href="{% url 'index' %}#top">Home</a>
@@ -52,9 +52,18 @@
     <a href="{% url 'index' %}#contact">Contact</a>
     {% endblock %}
   </nav>
-  <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme">
-    <span class="theme-toggle__icon">🌙</span>
+
+  <!-- Professional Theme Toggle Pill Switch -->
+  <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark and light theme" type="button" title="Toggle theme">
+    <div class="theme-toggle__track">
+      <span>🌙</span>
+      <span>☀️</span>
+    </div>
+    <div class="theme-toggle__thumb">
+      <span id="themeThumbIcon">🌙</span>
+    </div>
   </button>
+
   <button class="navbar__menu" id="menuToggle" aria-label="Toggle menu">☰</button>
 </header>
 
@@ -62,8 +71,9 @@
 
 <script src="{% static 'js/main.js' %}"></script>
 <script src="{% static 'js/matrix.js' %}"></script>
+
 <!-- WhatsApp Button -->
-<a href="https://wa.me/923710282405" class="whatsapp-btn" target="_blank">
+<a href="https://wa.me/923710282405" class="whatsapp-btn" target="_blank" rel="noopener noreferrer">
     <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
 </a>
 </body>
