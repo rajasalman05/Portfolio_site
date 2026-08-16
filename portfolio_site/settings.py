@@ -114,20 +114,40 @@ CLOUDINARY_STORAGE = {
 }
 
 # WhiteNoise + Cloudinary Storage Configuration
-# WhiteNoise + Cloudinary Storage Configuration
 WHITENOISE_MANIFEST_STRICT = False
 WHITENOISE_KEEP_ONLY_HASHED_FILES = False
 WHITENOISE_USE_FINDERS = True
 
 # Django 5.0+ Modern Storage Architecture
-STORAGES = {
-    "default": {
-        "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
-    },
-    "staticfiles": {
-        "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
-    },
-}
+# Only use Cloudinary when it's actually configured. Without this check, any
+# page that renders an uploaded image (e.g. profile.avatar.url on the
+# homepage) throws "ValueError: Must supply cloud_name in tag or in
+# configuration" and 500s the whole page whenever CLOUDINARY_* env vars
+# aren't set — e.g. on a fresh local checkout or a host where they weren't
+# added yet. Falling back to local filesystem storage keeps the site working
+# either way; Cloudinary kicks in automatically once the three env vars are set.
+if all([
+    os.environ.get('CLOUDINARY_CLOUD_NAME'),
+    os.environ.get('CLOUDINARY_API_KEY'),
+    os.environ.get('CLOUDINARY_API_SECRET'),
+]):
+    STORAGES = {
+        "default": {
+            "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
+        },
+        "staticfiles": {
+            "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
+        },
+    }
+else:
+    STORAGES = {
+        "default": {
+            "BACKEND": "django.core.files.storage.FileSystemStorage",
+        },
+        "staticfiles": {
+            "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
+        },
+    }
 
 
 # Email Configuration
