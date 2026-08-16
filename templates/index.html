@@ -7,13 +7,13 @@
   <!-- HOME / HERO -->
   <section class="hero" id="top">
     <div class="hero__text">
-  <span class="hero__badge"><span class="hero__badge-dot"></span> Available for Freelance Work</span>
-  <h1>Hi, I'm <span class="gradient-text">{{ profile.full_name|default:"Your Name" }}</span></h1>
-  <p class="hero__role"><span id="typedRole"></span><span class="hero__cursor"></span></p>
+      <span class="hero__badge"><span class="hero__badge-dot"></span> Available for Freelance Work</span>
+      <h1>Hi, I'm <span class="gradient-text">{{ profile.full_name|default:"Your Name" }}</span></h1>
+      <p class="hero__role"><span id="typedRole"></span><span class="hero__cursor"></span></p>
       <p class="hero__bio">{{ profile.bio|default:"I build things for the web." }}</p>
       <div class="hero__actions">
         <a href="#contact" class="btn btn--primary">Hire Me</a>
-            <a href="{% static 'resume/rsn_cv.pdf' %}" class="btn btn--ghost" download>Download CV</a>
+        <a href="{% static 'resume/rsn_cv.pdf' %}" class="btn btn--ghost" download>Download CV</a>
       </div>
       <div class="hero__social">
         {% if profile.github_url %}<a href="{{ profile.github_url }}" target="_blank" rel="noopener" aria-label="GitHub">GH</a>{% endif %}
@@ -22,8 +22,8 @@
       </div>
     </div>
     <div class="hero__image">
-  <div class="hero__image-ring"></div>
-  {% if profile.avatar %}
+      <div class="hero__image-ring"></div>
+      {% if profile.avatar %}
       <img src="{{ profile.avatar.url }}" alt="{{ profile.full_name }}">
       {% else %}
       <div class="hero__image-placeholder">{{ profile.full_name|default:"YN"|slice:":1" }}</div>
@@ -33,45 +33,45 @@
 
   <!-- ABOUT -->
   <section class="section" id="about">
-  <h2 class="section__title" style="text-align:center;">About <span>Me</span></h2>
+    <h2 class="section__title" style="text-align:center;">About <span>Me</span></h2>
 
-  <div class="about-grid">
-    <div class="about-grid__image">
-      <div class="about-avatar">
-        {% if profile.avatar %}
-        <img src="{{ profile.avatar.url }}" alt="{{ profile.full_name }}">
-        {% else %}
-        <div class="about-avatar__placeholder">{{ profile.full_name|default:"YN"|slice:":1" }}</div>
-        {% endif %}
+    <div class="about-grid">
+      <div class="about-grid__image">
+        <div class="about-avatar">
+          {% if profile.avatar %}
+          <img src="{{ profile.avatar.url }}" alt="{{ profile.full_name }}">
+          {% else %}
+          <div class="about-avatar__placeholder">{{ profile.full_name|default:"YN"|slice:":1" }}</div>
+          {% endif %}
+        </div>
+        <div class="about-stats">
+          <div class="about-stat">
+            <span class="about-stat__num">2+</span>
+            <span class="about-stat__label">Years Experience</span>
+          </div>
+          <div class="about-stat">
+            <span class="about-stat__num">10+</span>
+            <span class="about-stat__label">Projects Done</span>
+          </div>
+        </div>
       </div>
-      <div class="about-stats">
-        <div class="about-stat">
-          <span class="about-stat__num">2+</span>
-          <span class="about-stat__label">Years Experience</span>
+
+      <div class="about-grid__content">
+        <span class="about-eyebrow">Get to know me</span>
+        <h3 class="about-greeting">Hi there! Glad to see you here.</h3>
+        <p class="about-bio">{{ profile.bio|default:"Bio coming soon." }}</p>
+
+        <div class="about-tags">
+          <span class="about-tag">Python</span>
+          <span class="about-tag">Django</span>
+          <span class="about-tag">UI/UX Design</span>
+          <span class="about-tag">Full-Stack Dev</span>
         </div>
-        <div class="about-stat">
-          <span class="about-stat__num">10+</span>
-          <span class="about-stat__label">Projects Done</span>
-        </div>
+
+        <a href="#contact" class="btn btn--primary">Contact Me</a>
       </div>
     </div>
-
-    <div class="about-grid__content">
-      <span class="about-eyebrow">Get to know me</span>
-      <h3 class="about-greeting">Hi there! Glad to see you here.</h3>
-      <p class="about-bio">{{ profile.bio|default:"Bio coming soon." }}</p>
-
-      <div class="about-tags">
-        <span class="about-tag">Python</span>
-        <span class="about-tag">Django</span>
-        <span class="about-tag">UI/UX Design</span>
-        <span class="about-tag">Full-Stack Dev</span>
-      </div>
-
-      <a href="#contact" class="btn btn--primary">Contact Me</a>
-    </div>
-  </div>
-</section>
+  </section>
 
   <!-- EDUCATION + EXPERIENCE -->
   <section class="section" id="education">
@@ -203,7 +203,7 @@
     {% endfor %}
     {% endif %}
 
-    <form class="contact-form" method="post" action="#contact">
+    <form class="contact-form" method="post" action="/#contact">
       {% csrf_token %}
       <div class="contact-form__grid">
         <input type="text" name="name" placeholder="Full Name" required>

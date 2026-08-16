@@ -14,7 +14,7 @@ def index(request):
         message_text = request.POST.get('message', '').strip()
 
         if name and email and message_text:
-            # 1. Message ko Database me save karein
+            # 1. Database Storage
             ContactMessage.objects.create(
                 name=name, email=email, phone=phone, subject=subject, message=message_text
             )
@@ -47,16 +47,17 @@ Message:
                     message=email_body,
                     from_email=from_email,
                     recipient_list=['rajasalman044164@gmail.com'],
-                    fail_silently=True,  # Isse SMTP fail hone par 500 error nahi aayega
+                    fail_silently=True,
                 )
             except Exception:
-                pass  # Error Aane par app crash nahi hone dega
+                pass
 
             messages.success(request, "Thanks! Your message has been sent successfully.")
         else:
             messages.error(request, "Please fill in your name, email and message.")
 
-        return redirect('index')
+        # #contact append kiya gaya hai taake page reload hone ke baad direct contact section par focus ho
+        return redirect('/#contact')
 
     profile = Profile.objects.first()
     coding_skills = Skill.objects.exclude(category='professional')
