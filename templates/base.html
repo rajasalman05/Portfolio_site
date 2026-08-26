@@ -2,79 +2,214 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>
-  (function() {
-    var saved = localStorage.getItem('theme');
-    if (saved === 'light') document.documentElement.setAttribute('data-theme', 'light');
-  })();
-</script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function() {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- Primary Meta Tags -->
-<title>{% block title %}Raja Salman Nadeem | Full-Stack Developer & UI/UX Designer{% endblock %}</title>
-<meta name="title" content="Raja Salman Nadeem | Full-Stack Developer & UI/UX Designer">
-<meta name="description" content="Portfolio of Raja Salman Nadeem – Full-Stack Python/Django Developer, WordPress Expert, UI/UX & Graphic Designer.">
+  <!-- Primary Meta Tags -->
+  <title>{% block title %}Raja Salman Nadeem | Full-Stack Developer & UI/UX Designer{% endblock %}</title>
+  <meta name="title" content="Raja Salman Nadeem | Full-Stack Developer & UI/UX Designer">
+  <meta name="description" content="Portfolio of Raja Salman Nadeem – Full-Stack Python/Django Developer, WordPress Expert, UI/UX & Graphic Designer.">
 
-<!-- Open Graph / Facebook / WhatsApp -->
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://rsnportfolio.site/">
-<meta property="og:title" content="Raja Salman Nadeem | Full-Stack Developer & UI/UX Designer">
-<meta property="og:description" content="Portfolio of Raja Salman Nadeem – Full-Stack Python/Django Developer, WordPress Expert, UI/UX & Graphic Designer.">
-<meta property="og:image" content="https://rsnportfolio.site/static/images/og-image.png">
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rsnportfolio.site/">
+  <meta property="og:title" content="Raja Salman Nadeem | Full-Stack Developer & UI/UX Designer">
+  <meta property="og:description" content="Portfolio of Raja Salman Nadeem – Full-Stack Python/Django Developer, WordPress Expert, UI/UX & Graphic Designer.">
+  <meta property="og:image" content="https://rsnportfolio.site/static/images/og-image.png">
 
-<!-- Twitter / X -->
-<meta property="twitter:card" content="summary_large_image">
-<meta property="twitter:url" content="https://rsnportfolio.site/">
-<meta property="twitter:title" content="Raja Salman Nadeem | Full-Stack Developer & UI/UX Designer">
-<meta property="twitter:description" content="Portfolio of Raja Salman Nadeem – Full-Stack Python/Django Developer, WordPress Expert, UI/UX & Graphic Designer.">
-<meta property="twitter:image" content="https://rsnportfolio.site/static/images/og-image.png">
+  <!-- Twitter / X -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://rsnportfolio.site/">
+  <meta property="twitter:title" content="Raja Salman Nadeem | Full-Stack Developer & UI/UX Designer">
+  <meta property="twitter:description" content="Portfolio of Raja Salman Nadeem – Full-Stack Python/Django Developer, WordPress Expert, UI/UX & Graphic Designer.">
+  <meta property="twitter:image" content="https://rsnportfolio.site/static/images/og-image.png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  
+  {% block extra_css %}{% endblock %}
 </head>
+<!-- ===================================================================
+     RSN PORTFOLIO — AI CHAT WIDGET
+     Ye poora block apni website ke HTML me, </body> tag se THEEK PEHLE paste karein.
+     Sirf ek jagah "YOUR_APPS_SCRIPT_WEB_APP_URL_HERE" ko apne Apps Script
+     deployment URL se replace karna hai (Step 3 me milega).
+=================================================================== -->
+<style>
+  #rsn-chat-bubble {
+    position: fixed; bottom: 24px; right: 24px; width: 60px; height: 60px;
+    border-radius: 50%; background: #6d28d9; color: #fff; display: flex;
+    align-items: center; justify-content: center; font-size: 28px; cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.3); z-index: 99999; border: none;
+  }
+  #rsn-chat-window {
+    position: fixed; bottom: 96px; right: 24px; width: 340px; max-width: 90vw;
+    height: 460px; max-height: 70vh; background: #fff; border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25); display: none; flex-direction: column;
+    overflow: hidden; z-index: 99999; font-family: system-ui, sans-serif;
+  }
+  #rsn-chat-header {
+    background: #6d28d9; color: #fff; padding: 14px 16px; font-weight: 600;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  #rsn-chat-close { cursor: pointer; font-size: 20px; }
+  #rsn-chat-messages {
+    flex: 1; overflow-y: auto; padding: 12px; background: #f7f7fb;
+  }
+  .rsn-msg { margin-bottom: 10px; max-width: 85%; padding: 8px 12px; border-radius: 10px; font-size: 14px; line-height: 1.4; }
+  .rsn-msg.user { background: #6d28d9; color: #fff; margin-left: auto; border-bottom-right-radius: 2px; }
+  .rsn-msg.bot { background: #eee; color: #222; margin-right: auto; border-bottom-left-radius: 2px; }
+  #rsn-chat-input-row { display: flex; border-top: 1px solid #eee; }
+  #rsn-chat-input {
+    flex: 1; border: none; padding: 12px; font-size: 14px; outline: none;
+  }
+  #rsn-chat-send {
+    background: #6d28d9; color: #fff; border: none; padding: 0 16px; cursor: pointer; font-weight: 600;
+  }
+  #rsn-typing { font-size: 12px; color: #888; padding: 0 12px 8px; display: none; }
+</style>
+
+<button id="rsn-chat-bubble">💬</button>
+
+<div id="rsn-chat-window">
+  <div id="rsn-chat-header">
+    <span>RSN Assistant</span>
+    <span id="rsn-chat-close">✕</span>
+  </div>
+  <div id="rsn-chat-messages"></div>
+  <div id="rsn-typing">Typing...</div>
+  <div id="rsn-chat-input-row">
+    <input id="rsn-chat-input" type="text" placeholder="Apna message likhein..." />
+    <button id="rsn-chat-send">Send</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  // ⚠️ YAHAN APNA APPS SCRIPT WEB APP URL DAALEIN ⚠️
+  const BACKEND_URL = "https://script.google.com/macros/s/AKfycbx9HyWyyXoJfEvpNqPrU4Q2aaZPwPd0T8zHr4pP5ydq5wJ0MWEwUDfDnz0etZ6pXUqp2g/exec";
+
+  const bubble = document.getElementById("rsn-chat-bubble");
+  const win = document.getElementById("rsn-chat-window");
+  const closeBtn = document.getElementById("rsn-chat-close");
+  const messagesEl = document.getElementById("rsn-chat-messages");
+  const input = document.getElementById("rsn-chat-input");
+  const sendBtn = document.getElementById("rsn-chat-send");
+  const typingEl = document.getElementById("rsn-typing");
+
+  let sessionId = localStorage.getItem("rsn_session_id");
+  if (!sessionId) {
+    sessionId = "sess_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+    localStorage.setItem("rsn_session_id", sessionId);
+  }
+
+  let history = [];
+
+  bubble.addEventListener("click", function () {
+    win.style.display = win.style.display === "flex" ? "none" : "flex";
+    if (messagesEl.children.length === 0) {
+      addMessage("bot", "Hi! 👋 Main RSN ka AI assistant hoon. Aap mujhse mere skills/projects ke baare me puch sakte hain, ya agar koi kaam karwana hai to bata dein!");
+    }
+  });
+  closeBtn.addEventListener("click", function () { win.style.display = "none"; });
+
+  function addMessage(role, text) {
+    const div = document.createElement("div");
+    div.className = "rsn-msg " + (role === "user" ? "user" : "bot");
+    div.textContent = text;
+    messagesEl.appendChild(div);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  async function sendMessage() {
+    const text = input.value.trim();
+    if (!text) return;
+    addMessage("user", text);
+    input.value = "";
+    typingEl.style.display = "block";
+
+    try {
+      const res = await fetch(BACKEND_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" }, // Apps Script ke liye
+        body: JSON.stringify({ message: text, sessionId: sessionId, history: history })
+      });
+      const data = await res.json();
+      typingEl.style.display = "none";
+      addMessage("bot", data.reply);
+
+      history.push({ role: "user", text: text });
+      history.push({ role: "model", text: data.reply });
+      if (history.length > 20) history = history.slice(-20); // context limit
+    } catch (e) {
+      typingEl.style.display = "none";
+      addMessage("bot", "Sorry, connection issue ho gaya. Dobara try karein.");
+    }
+  }
+
+  sendBtn.addEventListener("click", sendMessage);
+  input.addEventListener("keypress", function (e) {
+    if (e.key === "Enter") sendMessage();
+  });
+})();
+</script>
 <body>
-   <canvas id="coding-flow-canvas"></canvas>
-   
-   <header class="navbar">
-  <a href="{% url 'index' %}" class="navbar__brand navbar__brand--rsn">
-    <span class="rsn-mark">RSN</span>
-    <span class="rsn-tagline">Portfolio<span>.</span></span>
-  </a>
-  <nav class="navbar__links" id="navLinks">
-    {% block nav_links %}
-    <a href="{% url 'index' %}#top">Home</a>
-    <a href="{% url 'index' %}#about">About</a>
-    <a href="{% url 'index' %}#education">Education</a>
-    <a href="{% url 'index' %}#skills">Skills</a>
-    <a href="{% url 'blog_list' %}">Blog</a>
-    <a href="{% url 'index' %}#contact">Contact</a>
-    {% endblock %}
-  </nav>
+  <!-- Three.js / React Canvas Container -->
+  <div id="root" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none;"></div>
+  
+  <canvas id="coding-flow-canvas"></canvas>
+  
+  <header class="navbar">
+    <a href="{% url 'index' %}" class="navbar__brand navbar__brand--rsn">
+      <span class="rsn-mark">RSN</span>
+      <span class="rsn-tagline">Portfolio<span>.</span></span>
+    </a>
+    <nav class="navbar__links" id="navLinks">
+      {% block nav_links %}
+      <a href="{% url 'index' %}#top">Home</a>
+      <a href="{% url 'index' %}#about">About</a>
+      <a href="{% url 'index' %}#education">Education</a>
+      <a href="{% url 'index' %}#skills">Skills</a>
+      <a href="{% url 'blog_list' %}">Blog</a>
+      <a href="{% url 'index' %}#contact">Contact</a>
+      {% endblock %}
+    </nav>
 
-  <!-- Professional Theme Toggle Pill Switch -->
-  <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark and light theme" type="button" title="Toggle theme">
-    <div class="theme-toggle__track">
-      <span>🌙</span>
-      <span>☀️</span>
-    </div>
-    <div class="theme-toggle__thumb">
-      <span id="themeThumbIcon">🌙</span>
-    </div>
-  </button>
+    <!-- Professional Theme Toggle Pill Switch -->
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark and light theme" type="button" title="Toggle theme">
+      <div class="theme-toggle__track">
+        <span>🌙</span>
+        <span>☀️</span>
+      </div>
+      <div class="theme-toggle__thumb">
+        <span id="themeThumbIcon">🌙</span>
+      </div>
+    </button>
 
-  <button class="navbar__menu" id="menuToggle" aria-label="Toggle menu">☰</button>
-</header>
+    <button class="navbar__menu" id="menuToggle" aria-label="Toggle menu">☰</button>
+  </header>
 
-{% block content %}{% endblock %}
+  {% block content %}{% endblock %}
 
-<script src="{% static 'js/main.js' %}"></script>
-<script src="{% static 'js/matrix.js' %}"></script>
+  <!-- Core Scripts -->
+  <script src="{% static 'js/main.js' %}"></script>
+  <script src="{% static 'js/matrix.js' %}"></script>
 
-<!-- WhatsApp Button -->
-<a href="https://wa.me/923710282405" class="whatsapp-btn" target="_blank" rel="noopener noreferrer">
+  <!-- Vite React / Three.js Interactive Bundle -->
+  <script type="module" src="{% static 'js/dist/main.js' %}"></script>
+  
+  {% block extra_js %}{% endblock %}
+
+  <!-- WhatsApp Button -->
+  <a href="https://wa.me/923710282405" class="whatsapp-btn" target="_blank" rel="noopener noreferrer">
     <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
-</a>
+  </a>
 </body>
 </html>
