@@ -5,10 +5,12 @@ from django.conf.urls.static import static
 from django.contrib.sitemaps.views import sitemap
 
 # Aapki file ka naam sitemap.py hai, isliye .sitemap se import kar rahe hain
-from .sitemap import StaticViewSitemap 
+from .sitemap import StaticViewSitemap, ProjectSitemap, PostSitemap
 
 sitemaps = {
     'static': StaticViewSitemap,
+    'projects': ProjectSitemap,
+    'posts': PostSitemap,
 }
 
 urlpatterns = [

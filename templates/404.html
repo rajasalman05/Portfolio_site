@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Page not found — RSN Portfolio{% endblock %}
+
+{% block content %}
+<main class="page">
+  <section class="section notfound">
+    <div class="container">
+      <p class="notfound__code gradient-text">404</p>
+      <h1 class="section__title">This page took a wrong turn.</h1>
+      <p class="notfound__text">The link may be broken or the page may have moved. Try one of these instead:</p>
+      <div class="hero__actions notfound__actions">
+        <a href="{% url 'index' %}" class="btn btn--primary">Go home</a>
+        <a href="{% url 'index' %}#projects" class="btn btn--ghost">See projects</a>
+        <button type="button" class="btn btn--ghost" data-open-palette>Search <kbd>Ctrl K</kbd></button>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

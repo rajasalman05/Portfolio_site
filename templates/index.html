@@ -1,223 +1,346 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}{{ profile.full_name|default:"Developer" }} — {{ profile.role_title|default:"Portfolio" }}{% endblock %}
+
+{% block title %}{{ profile.full_name|default:"Raja Salman Nadeem" }} — Full-Stack Developer & UI/UX Designer{% endblock %}
 
 {% block content %}
 <main>
-  <!-- HOME / HERO -->
+  <!-- ================= HERO ================= -->
   <section class="hero" id="top">
-    <div class="hero__text">
-      <span class="hero__badge"><span class="hero__badge-dot"></span> Available for Freelance Work</span>
-      <h1>Hi, I'm <span class="gradient-text">{{ profile.full_name|default:"Your Name" }}</span></h1>
-      <p class="hero__role"><span id="typedRole"></span><span class="hero__cursor"></span></p>
-      <p class="hero__bio">{{ profile.bio|default:"I build things for the web." }}</p>
-      <div class="hero__actions">
-        <a href="#contact" class="btn btn--primary">Hire Me</a>
-        <a href="{% static 'resume/rsn_cv.pdf' %}" class="btn btn--ghost" download>Download CV</a>
-      </div>
-      <div class="hero__social">
-        {% if profile.github_url %}<a href="{{ profile.github_url }}" target="_blank" rel="noopener" aria-label="GitHub">GH</a>{% endif %}
-        {% if profile.linkedin_url %}<a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener" aria-label="LinkedIn">IN</a>{% endif %}
-        {% if profile.twitter_url %}<a href="{{ profile.twitter_url }}" target="_blank" rel="noopener" aria-label="Twitter">TW</a>{% endif %}
-      </div>
-    </div>
-    <div class="hero__image">
-      <div class="hero__image-ring"></div>
-      {% if profile.avatar %}
-      <img src="{{ profile.avatar.url }}" alt="{{ profile.full_name }}">
-      {% else %}
-      <div class="hero__image-placeholder">{{ profile.full_name|default:"YN"|slice:":1" }}</div>
-      {% endif %}
-    </div>
-  </section>
+    <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="container hero__grid">
+      <div class="hero__content">
+        <div class="hero__badge reveal">
+          <span class="pulse-dot"></span> Available for projects &amp; freelance
+        </div>
 
-  <!-- ABOUT -->
-  <section class="section" id="about">
-    <h2 class="section__title" style="text-align:center;">About <span>Me</span></h2>
+        <h1 class="hero__title reveal" style="--d: 1">
+          Hi, I'm
+          <span class="gradient-text">{{ profile.full_name|default:"Raja Salman Nadeem" }}</span>
+        </h1>
 
-    <div class="about-grid">
-      <div class="about-grid__image">
-        <div class="about-avatar">
+        <p class="hero__role reveal" style="--d: 2">
+          <span class="mono">&gt;</span>
+          <span id="typedRole" data-roles="{{ profile.role_title|default:'Full-Stack Developer' }}|UI/UX Designer|Python &amp; Django Developer|Data Science Student"></span><span class="caret" aria-hidden="true"></span>
+        </p>
+
+        <p class="hero__bio reveal" style="--d: 3">
+          {{ profile.tagline|default:"I design and build fast, good-looking web apps — from Figma screens to Django backends and React frontends." }}
+        </p>
+
+        <div class="hero__actions reveal" style="--d: 4">
+          <a href="#contact" class="btn btn--primary magnetic">
+            Let's work together
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="{% if profile.resume %}{{ profile.resume.url }}{% else %}{% static 'resume/rsn_cv.pdf' %}{% endif %}" class="btn btn--ghost magnetic" download>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+            Download CV
+          </a>
+        </div>
+
+        <div class="hero__stats reveal" style="--d: 5">
+          <div class="stat">
+            <span class="stat__num" data-count="{{ profile.years_experience|default:3 }}">0</span><span class="stat__plus">+</span>
+            <span class="stat__label">Years experience</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num" data-count="{{ projects|length }}">0</span><span class="stat__plus">+</span>
+            <span class="stat__label">Projects built</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num" data-count="{{ coding_skills|length|add:professional_skills.count }}">0</span>
+            <span class="stat__label">Skills &amp; tools</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__visual reveal" style="--d: 2">
+        <div class="avatar-frame tilt">
+          <div class="avatar-frame__ring" aria-hidden="true"></div>
           {% if profile.avatar %}
-          <img src="{{ profile.avatar.url }}" alt="{{ profile.full_name }}">
+            <img src="{{ profile.avatar.url }}" alt="{{ profile.full_name }}" class="avatar-frame__img" width="340" height="340">
           {% else %}
-          <div class="about-avatar__placeholder">{{ profile.full_name|default:"YN"|slice:":1" }}</div>
+            <div class="avatar-frame__img avatar-frame__placeholder">RSN</div>
           {% endif %}
-        </div>
-        <div class="about-stats">
-          <div class="about-stat">
-            <span class="about-stat__num">2+</span>
-            <span class="about-stat__label">Years Experience</span>
-          </div>
-          <div class="about-stat">
-            <span class="about-stat__num">10+</span>
-            <span class="about-stat__label">Projects Done</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="about-grid__content">
-        <span class="about-eyebrow">Get to know me</span>
-        <h3 class="about-greeting">Hi there! Glad to see you here.</h3>
-        <p class="about-bio">{{ profile.bio|default:"Bio coming soon." }}</p>
-
-        <div class="about-tags">
-          <span class="about-tag">Python</span>
-          <span class="about-tag">Django</span>
-          <span class="about-tag">UI/UX Design</span>
-          <span class="about-tag">Full-Stack Dev</span>
-        </div>
-
-        <a href="#contact" class="btn btn--primary">Contact Me</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- EDUCATION + EXPERIENCE -->
-  <section class="section" id="education">
-    <h2 class="section__title">My <span>Journey</span></h2>
-    <div class="journey-grid">
-      <div class="journey-col">
-        <h3 class="journey-col__title">Education</h3>
-        <div class="timeline">
-          {% for edu in educations %}
-          <div class="timeline__item">
-            <div class="timeline__marker"></div>
-            <div class="timeline__content">
-              <span class="timeline__date">{{ edu.start_date|date:"Y" }} - {% if edu.is_current %}Present{% else %}{{ edu.end_date|date:"Y" }}{% endif %}</span>
-              <h4>{{ edu.degree }}</h4>
-              <p class="timeline__company">{{ edu.institution }}</p>
-              {% if edu.description %}<p class="timeline__desc">{{ edu.description }}</p>{% endif %}
-            </div>
-          </div>
-          {% empty %}
-          <p class="empty-note">Education add karne ke liye /admin/ me jao.</p>
-          {% endfor %}
-        </div>
-      </div>
-      <div class="journey-col">
-        <h3 class="journey-col__title">Experience</h3>
-        <div class="timeline">
-          {% for exp in experiences %}
-          <div class="timeline__item">
-            <div class="timeline__marker"></div>
-            <div class="timeline__content">
-              <span class="timeline__date">{{ exp.start_date|date:"Y" }} - {% if exp.is_current %}Present{% else %}{{ exp.end_date|date:"Y" }}{% endif %}</span>
-              <h4>{{ exp.role }}</h4>
-              <p class="timeline__company">{{ exp.company }}{% if exp.location %} · {{ exp.location }}{% endif %}</p>
-              <p class="timeline__desc">{{ exp.description }}</p>
-            </div>
-          </div>
-          {% empty %}
-          <p class="empty-note">Experience add karne ke liye /admin/ me jao.</p>
-          {% endfor %}
+          <span class="float-chip float-chip--1">🐍 Python</span>
+          <span class="float-chip float-chip--2">⚛️ React</span>
+          <span class="float-chip float-chip--3">🎨 Figma</span>
+          <span class="float-chip float-chip--4"><span class="pulse-dot"></span> {{ profile.location|default:"Karachi, PK" }}</span>
         </div>
       </div>
     </div>
+
+    <a href="#about" class="scroll-hint" aria-label="Scroll down"><span></span></a>
   </section>
 
-  <!-- SKILLS -->
-  <section class="section" id="skills">
-    <h2 class="section__title">My <span>Skills</span></h2>
-    <div class="journey-grid">
-      <div class="journey-col">
-        <h3 class="journey-col__title">Coding Skills</h3>
-        {% for skill in coding_skills %}
-        <div class="skill-bar">
-          <div class="skill-bar__label"><span>{{ skill.name }}</span><span class="skill-bar__pct">{{ skill.proficiency }}%</span></div>
-          <div class="skill-bar__track"><div class="skill-bar__fill" data-width="{{ skill.proficiency }}"></div></div>
-        </div>
-        {% empty %}
-        <p class="empty-note">Skills add karne ke liye /admin/ me jao.</p>
-        {% endfor %}
-      </div>
-      <div class="journey-col">
-        <h3 class="journey-col__title">Professional Skills</h3>
-        {% for skill in professional_skills %}
-        <div class="skill-bar">
-          <div class="skill-bar__label"><span>{{ skill.name }}</span><span class="skill-bar__pct">{{ skill.proficiency }}%</span></div>
-          <div class="skill-bar__track"><div class="skill-bar__fill" data-width="{{ skill.proficiency }}"></div></div>
-        </div>
-        {% empty %}
-        <p class="empty-note">Professional skills add karne ke liye /admin/ me jao.</p>
-        {% endfor %}
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section class="section" id="projects">
-    <h2 class="section__title">My <span>Projects</span></h2>
-    <div class="projects-grid">
-      {% for project in projects %}
-      <article class="project-card {% if project.featured %}project-card--featured{% endif %}">
-        {% if project.image %}
-        <div class="project-card__image"><img src="{{ project.image.url }}" alt="{{ project.title }}" loading="lazy"></div>
+  <!-- ================= MARQUEE ================= -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      {% for i in "12" %}
+        {% for skill in coding_skills %}<span>{{ skill.name }}</span><span class="marquee__dot">✦</span>{% endfor %}
+        {% for skill in professional_skills %}<span>{{ skill.name }}</span><span class="marquee__dot">✦</span>{% endfor %}
+        {% if not coding_skills and not professional_skills %}
+          <span>Python</span><span class="marquee__dot">✦</span><span>Django</span><span class="marquee__dot">✦</span><span>React</span><span class="marquee__dot">✦</span><span>JavaScript</span><span class="marquee__dot">✦</span><span>UI/UX</span><span class="marquee__dot">✦</span><span>Figma</span><span class="marquee__dot">✦</span><span>Data Science</span><span class="marquee__dot">✦</span>
         {% endif %}
-        <div class="project-card__body">
-          {% if project.featured %}<span class="badge">Featured</span>{% endif %}
-          <h3 class="project-card__title">{{ project.title }}</h3>
-          <p class="project-card__desc">{{ project.short_description }}</p>
-          <div class="project-card__tech">{% for tech in project.tech_list %}<span class="chip">{{ tech }}</span>{% endfor %}</div>
-          <div class="project-card__links">
-            {% if project.github_url %}<a href="{{ project.github_url }}" target="_blank" rel="noopener">Code →</a>{% endif %}
-            {% if project.live_url %}<a href="{{ project.live_url }}" target="_blank" rel="noopener">Live →</a>{% endif %}
-          </div>
-        </div>
-      </article>
-      {% empty %}
-      <p class="empty-note">Projects add karne ke liye /admin/ me jao.</p>
       {% endfor %}
+    </div>
+  </div>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="section__eyebrow">01 — About</span>
+        <h2 class="section__title">Designer's eye, <span class="gradient-text">developer's hands.</span></h2>
+      </div>
+
+      <div class="bento">
+        <div class="card bento__main reveal spotlight">
+          <p class="about__text">
+            {{ profile.bio|default:"I design and build high-performance web applications and clean visual experiences. Driven by clean code and modern aesthetics." }}
+          </p>
+        </div>
+        <div class="card bento__item reveal spotlight" style="--d: 1">
+          <span class="bento__icon">📍</span>
+          <span class="bento__label">Based in</span>
+          <strong>{{ profile.location|default:"Karachi, Pakistan" }}</strong>
+        </div>
+        <div class="card bento__item reveal spotlight" style="--d: 2">
+          <span class="bento__icon">🎓</span>
+          <span class="bento__label">Studying</span>
+          <strong>BS Data Science — DHA Suffa University</strong>
+        </div>
+        <div class="card bento__item reveal spotlight" style="--d: 3">
+          <span class="bento__icon">💼</span>
+          <span class="bento__label">Focus</span>
+          <strong>Full-stack web · UI/UX · AI</strong>
+        </div>
+        <div class="card bento__item reveal spotlight" style="--d: 4">
+          <span class="bento__icon">✉️</span>
+          <span class="bento__label">Email</span>
+          <a href="mailto:{{ profile.email|default:'rajasalman044164@gmail.com' }}"><strong>{{ profile.email|default:"rajasalman044164@gmail.com" }}</strong></a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- BLOG PREVIEW -->
-  {% if posts %}
-  <section class="section">
-    <div class="section__head-row">
-      <h2 class="section__title" style="margin-bottom:0;">Latest <span>Writing</span></h2>
-      <a href="{% url 'blog_list' %}" class="link-more">View all →</a>
-    </div>
-    <div class="blog-grid">
-      {% for post in posts %}
-      <a href="{% url 'blog_detail' post.slug %}" class="blog-card">
-        {% if post.cover_image %}<div class="blog-card__image"><img src="{{ post.cover_image.url }}" alt="{{ post.title }}" loading="lazy"></div>{% endif %}
-        <div class="blog-card__body">
-          <h3>{{ post.title }}</h3>
-          <p>{{ post.excerpt }}</p>
-          <span class="blog-card__date">{{ post.published_at|date:"d M Y" }}</span>
+  <!-- ================= EXPERIENCE & EDUCATION ================= -->
+  <section class="section" id="experience">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="section__eyebrow">02 — Journey</span>
+        <h2 class="section__title">Experience &amp; <span class="gradient-text">Education</span></h2>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <h3 class="col-title"><span class="col-title__icon">💼</span> Experience</h3>
+          <div class="timeline">
+            {% for exp in experiences %}
+              <article class="timeline__item card reveal spotlight" style="--d: {{ forloop.counter0 }}">
+                <span class="timeline__date">{{ exp.start_date|date:"M Y" }} — {% if exp.is_current %}<em class="now">Present</em>{% else %}{{ exp.end_date|date:"M Y" }}{% endif %}</span>
+                <h4>{{ exp.role }}</h4>
+                <p class="timeline__org">{{ exp.company }}{% if exp.location %} · {{ exp.location }}{% endif %}</p>
+                <p class="timeline__desc">{{ exp.description }}</p>
+              </article>
+            {% empty %}
+              <p class="empty-note">No experience listed yet.</p>
+            {% endfor %}
+          </div>
         </div>
-      </a>
-      {% endfor %}
+
+        <div>
+          <h3 class="col-title"><span class="col-title__icon">🎓</span> Education</h3>
+          <div class="timeline timeline--alt">
+            {% for edu in educations %}
+              <article class="timeline__item card reveal spotlight" style="--d: {{ forloop.counter0 }}">
+                <span class="timeline__date">{{ edu.start_date|date:"Y" }} — {% if edu.is_current %}<em class="now">Present</em>{% else %}{{ edu.end_date|date:"Y" }}{% endif %}</span>
+                <h4>{{ edu.degree }}</h4>
+                <p class="timeline__org">{{ edu.institution }}</p>
+                {% if edu.description %}<p class="timeline__desc">{{ edu.description }}</p>{% endif %}
+              </article>
+            {% empty %}
+              <p class="empty-note">No education listed yet.</p>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="section__eyebrow">03 — Toolkit</span>
+        <h2 class="section__title">Skills I <span class="gradient-text">bring to the table</span></h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card reveal spotlight">
+          <h3 class="col-title"><span class="col-title__icon">&lt;/&gt;</span> Coding</h3>
+          {% for skill in coding_skills %}
+            <div class="skill">
+              <div class="skill__top">
+                <span>{{ skill.name }}</span>
+                <span class="skill__pct mono">{{ skill.proficiency }}%</span>
+              </div>
+              <div class="skill__bar"><div class="skill__fill" data-width="{{ skill.proficiency }}"></div></div>
+            </div>
+          {% empty %}
+            <div class="chips"><span class="chip">Python</span><span class="chip">Django</span><span class="chip">JavaScript</span><span class="chip">React</span></div>
+          {% endfor %}
+        </div>
+
+        <div class="card reveal spotlight" style="--d: 1">
+          <h3 class="col-title"><span class="col-title__icon">✦</span> Professional</h3>
+          {% for skill in professional_skills %}
+            <div class="skill">
+              <div class="skill__top">
+                <span>{{ skill.name }}</span>
+                <span class="skill__pct mono">{{ skill.proficiency }}%</span>
+              </div>
+              <div class="skill__bar"><div class="skill__fill skill__fill--alt" data-width="{{ skill.proficiency }}"></div></div>
+            </div>
+          {% empty %}
+            <div class="chips"><span class="chip">UI/UX Design</span><span class="chip">Graphic Design</span><span class="chip">Teaching</span></div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="section__eyebrow">04 — Work</span>
+        <h2 class="section__title">Featured <span class="gradient-text">Projects</span></h2>
+      </div>
+
+      {% if projects|length > 1 %}
+      <div class="filters reveal" id="projectFilters" role="toolbar" aria-label="Filter projects by technology">
+        <button type="button" class="filter is-active" data-filter="all">All <span class="filter__count">{{ projects|length }}</span></button>
+      </div>
+      {% endif %}
+
+      <div class="projects" id="projectGrid">
+        {% for project in projects %}
+          <article class="project card reveal tilt spotlight{% if project.featured %} project--featured{% endif %}" data-tech="{{ project.tech_list|join:'|' }}" style="--d: {% cycle '0' '1' '2' %}">
+            <div class="project__media">
+              {% if project.image %}
+                <img src="{{ project.image.url }}" alt="{{ project.title }}" loading="lazy">
+              {% else %}
+                <img src="{% static project.demo_image %}" alt="{{ project.title }} preview" loading="lazy">
+              {% endif %}
+              {% if project.featured %}<span class="project__badge">★ Featured</span>{% endif %}
+            </div>
+            <div class="project__body">
+              <h3><a href="{% url 'project_detail' project.slug %}" class="project__title-link">{{ project.title }}</a></h3>
+              <p>{{ project.short_description }}</p>
+              <div class="chips">
+                {% for t in project.tech_list %}<span class="chip">{{ t }}</span>{% endfor %}
+              </div>
+              <div class="project__links">
+                <a href="{% url 'project_detail' project.slug %}" class="project__details">Details <span>→</span></a>
+                {% if project.github_url %}<a href="{{ project.github_url }}" target="_blank" rel="noopener">Code <span>↗</span></a>{% endif %}
+                {% if project.live_url %}<a href="{{ project.live_url }}" target="_blank" rel="noopener" class="project__live">Live demo <span>↗</span></a>{% endif %}
+              </div>
+            </div>
+          </article>
+        {% empty %}
+          <p class="empty-note">Projects will appear here once added in the admin panel.</p>
+        {% endfor %}
+        <p class="empty-note" id="filterEmpty" hidden>No projects with this technology yet.</p>
+      </div>
+    </div>
+  </section>
+
+  {% if posts %}
+  <!-- ================= BLOG PREVIEW ================= -->
+  <section class="section" id="blog">
+    <div class="container">
+      <div class="section__head section__head--row reveal">
+        <div>
+          <span class="section__eyebrow">05 — Writing</span>
+          <h2 class="section__title">Latest from the <span class="gradient-text">blog</span></h2>
+        </div>
+        <a href="{% url 'blog_list' %}" class="btn btn--ghost btn--sm">All posts →</a>
+      </div>
+      <div class="blog-grid">
+        {% for post in posts %}
+          {% include "partials/post_card.html" %}
+        {% endfor %}
+      </div>
     </div>
   </section>
   {% endif %}
 
-  <!-- CONTACT -->
+  <!-- ================= CONTACT ================= -->
   <section class="section" id="contact">
-    <h2 class="section__title">Get In <span>Touch</span></h2>
+    <div class="container">
+      <div class="contact card reveal">
+        <div class="contact__info">
+          <span class="section__eyebrow">{% if posts %}06{% else %}05{% endif %} — Contact</span>
+          <h2 class="section__title">Have an idea? <span class="gradient-text">Let's build it.</span></h2>
+          <p class="contact__lead">Website, app, UI design or a freelance project — send a message and I'll reply within a day.</p>
 
-    {% if messages %}
-    {% for message in messages %}
-    <p class="form-alert {% if message.tags %}form-alert--{{ message.tags }}{% endif %}">{{ message }}</p>
-    {% endfor %}
-    {% endif %}
+          <ul class="contact__list">
+            <li>
+              <span class="contact__icon">✉️</span>
+              <div><small>Email</small><a href="mailto:{{ profile.email|default:'rajasalman044164@gmail.com' }}">{{ profile.email|default:"rajasalman044164@gmail.com" }}</a></div>
+              <button type="button" class="copy-btn" data-copy="{{ profile.email|default:'rajasalman044164@gmail.com' }}" aria-label="Copy email address">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+              </button>
+            </li>
+            <li>
+              <span class="contact__icon">💬</span>
+              <div><small>WhatsApp</small><a href="https://wa.me/923710282405" target="_blank" rel="noopener">+92 371 0282405</a></div>
+            </li>
+            <li>
+              <span class="contact__icon">📍</span>
+              <div><small>Location</small><span>{{ profile.location|default:"Karachi, Pakistan" }}</span></div>
+            </li>
+          </ul>
+        </div>
 
-    <form class="contact-form" method="post" action="/#contact">
-      {% csrf_token %}
-      <div class="contact-form__grid">
-        <input type="text" name="name" placeholder="Full Name" required>
-        <input type="email" name="email" placeholder="Email" required>
-        <input type="text" name="phone" placeholder="Mobile Number">
-        <input type="text" name="subject" placeholder="Email Subject">
+        <form class="contact-form" method="post" action="/#contact">
+          {% csrf_token %}
+          <!-- honeypot: hidden from humans, bots fill it -->
+          <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <div class="field-row">
+            <label class="field">
+              <input type="text" name="name" placeholder=" " required autocomplete="name">
+              <span>Full name</span>
+            </label>
+            <label class="field">
+              <input type="email" name="email" placeholder=" " required autocomplete="email">
+              <span>Email address</span>
+            </label>
+          </div>
+          <div class="field-row">
+            <label class="field">
+              <input type="tel" name="phone" placeholder=" " autocomplete="tel">
+              <span>Phone (optional)</span>
+            </label>
+            <label class="field">
+              <input type="text" name="subject" placeholder=" ">
+              <span>Subject</span>
+            </label>
+          </div>
+          <label class="field">
+            <textarea name="message" rows="5" placeholder=" " required maxlength="2000" id="messageInput"></textarea>
+            <span>Your message</span>
+            <small class="field__count" id="messageCount" aria-live="polite">0 / 2000</small>
+          </label>
+          <button type="submit" class="btn btn--primary btn--block magnetic" id="contactSubmit">
+            <span class="btn__label">Send message</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </button>
+        </form>
       </div>
-      <textarea name="message" rows="6" placeholder="Your Message" required></textarea>
-      <button type="submit" class="btn btn--primary">Submit</button>
-    </form>
+    </div>
   </section>
-
-  <footer class="footer">
-    <p>Copyright © {% now "Y" %} | {{ profile.full_name|default:"Your Name" }}</p>
-  </footer>
 </main>
 {% endblock %}

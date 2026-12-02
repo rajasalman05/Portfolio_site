@@ -17,6 +17,7 @@ class SkillAdmin(admin.ModelAdmin):
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
     list_display = ('title', 'featured', 'order', 'created_at')
+    search_fields = ('title', 'tech_stack')
     list_filter = ('featured',)
     list_editable = ('featured', 'order')
     prepopulated_fields = {'slug': ('title',)}
@@ -37,6 +38,7 @@ class EducationAdmin(admin.ModelAdmin):
 @admin.register(Post)
 class PostAdmin(admin.ModelAdmin):
     list_display = ('title', 'is_published', 'published_at')
+    search_fields = ('title', 'excerpt', 'content')
     list_filter = ('is_published',)
     list_editable = ('is_published',)
     prepopulated_fields = {'slug': ('title',)}
@@ -45,5 +47,23 @@ class PostAdmin(admin.ModelAdmin):
 @admin.register(ContactMessage)
 class ContactMessageAdmin(admin.ModelAdmin):
     list_display = ('name', 'email', 'phone', 'subject', 'created_at', 'is_read')
-    list_filter = ('is_read',)
+    list_filter = ('is_read', 'created_at')
+    search_fields = ('name', 'email', 'subject', 'message')
+    date_hierarchy = 'created_at'
+    actions = ('mark_read', 'mark_unread')
+
+    @admin.action(description="Mark selected messages as read")
+    def mark_read(self, request, queryset):
+        updated = queryset.update(is_read=True)
+        self.message_user(request, f"{updated} message(s) marked as read.")
+
+    @admin.action(description="Mark selected messages as unread")
+    def mark_unread(self, request, queryset):
+        updated = queryset.update(is_read=False)
+        self.message_user(request, f"{updated} message(s) marked as unread.")
     readonly_fields = ('name', 'email', 'phone', 'subject', 'message', 'created_at')
+
+
+admin.site.site_header = "RSN Portfolio Admin"
+admin.site.site_title = "RSN Portfolio"
+admin.site.index_title = "Manage your portfolio"

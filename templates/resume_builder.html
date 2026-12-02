@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Free Resume / CV Builder with AI — {{ profile.full_name|default:"Raja Salman Nadeem" }}{% endblock %}
+{% block meta_description %}Build a professional resume in minutes: live preview, 3 templates, AI writing help and free PDF download. No sign-up.{% endblock %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/resume.css' %}">{% endblock %}
+
+{% block content %}
+<main class="page rb" id="resumeBuilder" data-ai-endpoint="{% url 'resume_ai_api' %}" data-ai-enabled="{{ ai_enabled|yesno:'1,0' }}">
+  {% csrf_token %}
+  <section class="rb__intro container">
+    <span class="section__eyebrow">Free tool</span>
+    <h1 class="section__title">Resume <span class="gradient-text">Builder</span></h1>
+    <p class="rb__lead">Fill in your details, watch your CV update live, polish it with AI and download a clean PDF. Everything stays in your browser — no sign-up.</p>
+  </section>
+
+  <div class="rb__toolbar container">
+    <div class="rb__group" role="radiogroup" aria-label="Template">
+      <button type="button" class="rb__tpl is-active" data-template="modern">Modern</button>
+      <button type="button" class="rb__tpl" data-template="classic">Classic</button>
+      <button type="button" class="rb__tpl" data-template="minimal">Minimal</button>
+    </div>
+    <div class="rb__group rb__colors" aria-label="Accent colour">
+      <button type="button" class="rb__swatch is-active" data-accent="#0ea5e9" style="--c:#0ea5e9" aria-label="Blue"></button>
+      <button type="button" class="rb__swatch" data-accent="#7c3aed" style="--c:#7c3aed" aria-label="Purple"></button>
+      <button type="button" class="rb__swatch" data-accent="#059669" style="--c:#059669" aria-label="Green"></button>
+      <button type="button" class="rb__swatch" data-accent="#e11d48" style="--c:#e11d48" aria-label="Red"></button>
+      <button type="button" class="rb__swatch" data-accent="#1f2937" style="--c:#1f2937" aria-label="Charcoal"></button>
+    </div>
+    <div class="rb__progress" title="How complete your resume is">
+      <span class="rb__progress-bar"><span id="rbProgress"></span></span>
+      <small id="rbProgressText">0%</small>
+    </div>
+    <div class="rb__group rb__actions">
+      <button type="button" class="btn btn--ghost btn--sm" id="rbSample">Load example</button>
+      <button type="button" class="btn btn--ghost btn--sm" id="rbClear">Clear</button>
+      <button type="button" class="btn btn--primary btn--sm" id="rbPdf">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+        Download PDF
+      </button>
+    </div>
+  </div>
+
+  <div class="rb__layout container">
+    <!-- ============ EDITOR ============ -->
+    <form class="rb__editor" id="rbForm" autocomplete="on" onsubmit="return false">
+      <details class="rb__sec" open>
+        <summary><span>👤</span> Personal details</summary>
+        <div class="rb__photo">
+          <div class="rb__photo-preview" id="rbPhotoPreview" aria-hidden="true">📷</div>
+          <div>
+            <label class="btn btn--ghost btn--sm rb__file">Add photo (optional)<input type="file" accept="image/*" id="rbPhoto"></label>
+            <button type="button" class="rb__link" id="rbPhotoRemove" hidden>Remove photo</button>
+          </div>
+        </div>
+        <div class="rb__grid">
+          <label class="rb__field"><span>Full name</span><input data-field="name" placeholder="e.g. Ayesha Khan"></label>
+          <label class="rb__field"><span>Job title</span><input data-field="title" placeholder="e.g. Frontend Developer"></label>
+          <label class="rb__field"><span>Email</span><input data-field="email" type="email" placeholder="you@email.com"></label>
+          <label class="rb__field"><span>Phone</span><input data-field="phone" placeholder="+92 3xx xxxxxxx"></label>
+          <label class="rb__field"><span>Location</span><input data-field="location" placeholder="Karachi, Pakistan"></label>
+          <label class="rb__field"><span>Website / portfolio</span><input data-field="website" placeholder="yoursite.com"></label>
+          <label class="rb__field rb__field--full"><span>LinkedIn / GitHub</span><input data-field="linkedin" placeholder="linkedin.com/in/you"></label>
+        </div>
+      </details>
+
+      <details class="rb__sec" open>
+        <summary><span>📝</span> Professional summary</summary>
+        <label class="rb__field rb__field--full">
+          <span>2–4 sentences about who you are and what you do best</span>
+          <textarea data-field="summary" rows="4" placeholder="Frontend developer with 2 years of experience building responsive web apps…"></textarea>
+        </label>
+        <button type="button" class="rb__ai" data-ai="summary" data-target="summary">✨ Improve with AI</button>
+      </details>
+
+      <details class="rb__sec" open>
+        <summary><span>💼</span> Experience</summary>
+        <div class="rb__list" data-list="experience"></div>
+        <button type="button" class="rb__add" data-add="experience">+ Add experience</button>
+      </details>
+
+      <details class="rb__sec">
+        <summary><span>🎓</span> Education</summary>
+        <div class="rb__list" data-list="education"></div>
+        <button type="button" class="rb__add" data-add="education">+ Add education</button>
+      </details>
+
+      <details class="rb__sec">
+        <summary><span>🚀</span> Projects</summary>
+        <div class="rb__list" data-list="projects"></div>
+        <button type="button" class="rb__add" data-add="projects">+ Add project</button>
+      </details>
+
+      <details class="rb__sec">
+        <summary><span>🧰</span> Skills &amp; languages</summary>
+        <label class="rb__field rb__field--full"><span>Skills (comma separated)</span><textarea data-field="skills" rows="3" placeholder="HTML, CSS, JavaScript, React, Figma"></textarea></label>
+        <button type="button" class="rb__ai" data-ai="skills" data-target="skills">✨ Clean up with AI</button>
+        <label class="rb__field rb__field--full"><span>Languages</span><input data-field="languages" placeholder="English, Urdu"></label>
+      </details>
+
+      <details class="rb__sec">
+        <summary><span>💾</span> Save &amp; load</summary>
+        <p class="rb__note">Your resume is saved automatically in this browser. To move it to another device, download a backup file and load it there.</p>
+        <div class="rb__row">
+          <button type="button" class="btn btn--ghost btn--sm" id="rbExport">Download backup (.json)</button>
+          <label class="btn btn--ghost btn--sm rb__file">Load backup<input type="file" accept="application/json,.json" id="rbImport"></label>
+        </div>
+      </details>
+    </form>
+
+    <!-- ============ PREVIEW ============ -->
+    <div class="rb__preview" id="rbPreviewWrap">
+      <div class="rb__preview-head">
+        <span class="mono">Live preview · A4</span>
+        <span class="rb__saved" id="rbSaved">Saved ✓</span>
+      </div>
+      <div class="rb__stage" id="rbStage">
+        <article class="rb-sheet tpl-modern" id="rbSheet" aria-label="Resume preview"></article>
+      </div>
+    </div>
+  </div>
+</main>
+
+{{ sample_resume|json_script:"rbSampleData" }}
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/resume.js' %}" defer></script>{% endblock %}

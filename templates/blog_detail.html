@@ -1,18 +1,40 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}{{ post.title }} — {{ profile.full_name|default:"Developer" }}{% endblock %}
+{% block title %}{{ post.title }} — {{ profile.full_name|default:"Raja Salman Nadeem" }}{% endblock %}
+{% block meta_description %}{{ post.excerpt }}{% endblock %}
 
 {% block content %}
-<main>
+<main class="page">
   <article class="section post">
-    <p class="path-label"><a href="{% url 'blog_list' %}">← All posts</a></p>
-    <h1 class="post__title">{{ post.title }}</h1>
-    <p class="post__date">{{ post.published_at|date:"d M Y" }}</p>
-    {% if post.cover_image %}<div class="post__cover"><img src="{{ post.cover_image.url }}" alt="{{ post.title }}"></div>{% endif %}
-    <div class="post__content">{{ post.content|linebreaks }}</div>
+    <div class="container container--narrow">
+      <p class="back-link reveal"><a href="{% url 'blog_list' %}">← All posts</a></p>
+      <span class="post__date mono reveal">{{ post.published_at|date:"d F Y" }} · {{ post.reading_time }} min read</span>
+      <h1 class="post__title reveal" style="--d: 1">{{ post.title }}</h1>
+      {% if post.excerpt %}<p class="post__lead reveal" style="--d: 2">{{ post.excerpt }}</p>{% endif %}
+      {% if post.cover_image %}<div class="post__cover reveal" style="--d: 3"><img src="{{ post.cover_image.url }}" alt="{{ post.title }}"></div>{% endif %}
+      <div class="post__content reveal" style="--d: 3">{{ post.content|linebreaks }}</div>
+
+      <div class="share card">
+        <span class="share__label">Share this post</span>
+        <div class="share__buttons">
+          <a href="https://wa.me/?text={{ post.title|urlencode }}%20{{ share_url|urlencode }}" target="_blank" rel="noopener" class="share__btn" aria-label="Share on WhatsApp">WhatsApp</a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url|urlencode }}" target="_blank" rel="noopener" class="share__btn" aria-label="Share on LinkedIn">LinkedIn</a>
+          <a href="https://twitter.com/intent/tweet?text={{ post.title|urlencode }}&url={{ share_url|urlencode }}" target="_blank" rel="noopener" class="share__btn" aria-label="Share on X">X</a>
+          <button type="button" class="share__btn" data-copy="{{ share_url }}" data-copy-msg="Link copied!">Copy link</button>
+        </div>
+      </div>
+
+      {% if more_posts %}
+      <h3 class="more-title">Keep reading</h3>
+      <div class="blog-grid blog-grid--2">
+        {% for post in more_posts %}
+          {% include "partials/post_card.html" %}
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <p class="back-link"><a href="{% url 'blog_list' %}">← All posts</a></p>
+    </div>
   </article>
-  <footer class="footer">
-    <p><a href="{% url 'blog_list' %}">← All posts</a></p>
-  </footer>
 </main>
 {% endblock %}

@@ -7,12 +7,22 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# SECURITY WARNING: keep this secret in production (use environment variables)
+# Load variables from a local .env file (if present) without needing python-dotenv.
+# Real environment variables (e.g. on Render/Railway) always win.
+_env_file = BASE_DIR / '.env'
+if _env_file.exists():
+    for _line in _env_file.read_text(encoding='utf-8').splitlines():
+        _line = _line.strip()
+        if _line and not _line.startswith('#') and '=' in _line:
+            _k, _v = _line.split('=', 1)
+            os.environ.setdefault(_k.strip(), _v.strip().strip('"').strip("'"))
+
+# SECURITY WARNING: keep this secret in production
 SECRET_KEY = os.environ.get(
     'SECRET_KEY', 'django-insecure-change-this-key-before-deploying-to-production'
 )
 
-# SECURITY WARNING: set DEBUG = False in production (Railway/Render: set env var DEBUG=False)
+# SECURITY WARNING: set DEBUG = False in production
 DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 
 ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
@@ -27,9 +37,9 @@ if RAILWAY_HOSTNAME:
 CSRF_TRUSTED_ORIGINS = [f'https://{h}' for h in ALLOWED_HOSTS if h not in ('127.0.0.1', 'localhost')]
 
 INSTALLED_APPS = [
-    'cloudinary_storage',
     'django.contrib.staticfiles',
     'cloudinary',
+    'cloudinary_storage',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -63,6 +73,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'core.context_processors.command_palette',
             ],
         },
     },
@@ -100,7 +111,7 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
-# Media files (uploaded images, resume PDF, project screenshots)
+# Media files
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
@@ -113,19 +124,12 @@ CLOUDINARY_STORAGE = {
     'API_SECRET': os.environ.get('CLOUDINARY_API_SECRET'),
 }
 
-# WhiteNoise + Cloudinary Storage Configuration
+# WhiteNoise Configuration
 WHITENOISE_MANIFEST_STRICT = False
 WHITENOISE_KEEP_ONLY_HASHED_FILES = False
 WHITENOISE_USE_FINDERS = True
 
-# Django 5.0+ Modern Storage Architecture
-# Only use Cloudinary when it's actually configured. Without this check, any
-# page that renders an uploaded image (e.g. profile.avatar.url on the
-# homepage) throws "ValueError: Must supply cloud_name in tag or in
-# configuration" and 500s the whole page whenever CLOUDINARY_* env vars
-# aren't set — e.g. on a fresh local checkout or a host where they weren't
-# added yet. Falling back to local filesystem storage keeps the site working
-# either way; Cloudinary kicks in automatically once the three env vars are set.
+# Storage Configuration
 if all([
     os.environ.get('CLOUDINARY_CLOUD_NAME'),
     os.environ.get('CLOUDINARY_API_KEY'),

@@ -1,12 +1,27 @@
+import json
 import logging
+import re
+import time
 
+from django.http import HttpResponse, JsonResponse
+from django.views.decorators.http import require_POST
 from django.shortcuts import render, redirect, get_object_or_404
+from django.utils.html import strip_tags
 from django.contrib import messages
 from django.core.mail import send_mail
 from django.conf import settings
 from .models import Profile, Skill, Project, Experience, Education, Post, ContactMessage
+from . import ai
 
 logger = logging.getLogger(__name__)
+
+CONTACT_COOLDOWN_SECONDS = 30
+
+
+def reading_time(text):
+    """Rough reading time in minutes (≈200 words/min), minimum 1."""
+    words = len(re.findall(r'\w+', strip_tags(text or '')))
+    return max(1, round(words / 200))
 
 
 def index(request):
@@ -16,6 +31,17 @@ def index(request):
         phone = request.POST.get('phone', '').strip()
         subject = request.POST.get('subject', '').strip()
         message_text = request.POST.get('message', '').strip()
+
+        # Spam guard 1: hidden honeypot field — real users never fill it.
+        if request.POST.get('website', '').strip():
+            messages.success(request, "Thanks! Your message has been sent successfully.")
+            return redirect('/#contact')
+
+        # Spam guard 2: one message per session every 30 seconds.
+        last_sent = request.session.get('contact_last_sent', 0)
+        if time.time() - last_sent < CONTACT_COOLDOWN_SECONDS:
+            messages.error(request, "You just sent a message — please wait a few seconds before sending another.")
+            return redirect('/#contact')
 
         if name and email and message_text:
             # 1. Database Storage (guarded — a DB hiccup should never 500 the page)
@@ -65,6 +91,7 @@ Message:
                 logger.exception("Contact form: failed to send notification email")
 
             if saved:
+                request.session['contact_last_sent'] = time.time()
                 messages.success(request, "Thanks! Your message has been sent successfully.")
             else:
                 messages.error(request, "Sorry, something went wrong saving your message. Please try again in a bit or email us directly.")
@@ -90,11 +117,193 @@ Message:
     return render(request, 'index.html', context)
 
 
+def project_detail(request, slug):
+    project = get_object_or_404(Project, slug=slug)
+    projects = list(Project.objects.all())
+    idx = next((i for i, p in enumerate(projects) if p.pk == project.pk), 0)
+    context = {
+        'project': project,
+        'prev_project': projects[idx - 1] if idx > 0 else None,
+        'next_project': projects[idx + 1] if idx < len(projects) - 1 else None,
+        'profile': Profile.objects.first(),
+    }
+    return render(request, 'project_detail.html', context)
+
+
 def blog_list(request):
-    posts = Post.objects.filter(is_published=True)
+    posts = list(Post.objects.filter(is_published=True))
+    for post in posts:
+        post.reading_time = reading_time(post.content)
     return render(request, 'blog_list.html', {'posts': posts, 'profile': Profile.objects.first()})
 
 
 def blog_detail(request, slug):
     post = get_object_or_404(Post, slug=slug, is_published=True)
-    return render(request, 'blog_detail.html', {'post': post, 'profile': Profile.objects.first()})
+    post.reading_time = reading_time(post.content)
+    more_posts = Post.objects.filter(is_published=True).exclude(pk=post.pk)[:2]
+    return render(request, 'blog_detail.html', {
+        'post': post,
+        'more_posts': more_posts,
+        'share_url': request.build_absolute_uri(),
+        'profile': Profile.objects.first(),
+    })
+
+
+def robots_txt(request):
+    lines = [
+        "User-agent: *",
+        "Disallow: /admin/",
+        "",
+        f"Sitemap: {request.build_absolute_uri('/sitemap.xml')}",
+    ]
+    return HttpResponse("\n".join(lines), content_type="text/plain")
+
+
+# ==========================================================================
+# AI chatbot + resume builder
+# ==========================================================================
+
+def _rate_limited(request, key, limit, window_seconds):
+    """Simple per-session sliding-window limiter. Returns True if over the limit."""
+    now = time.time()
+    stamps = [t for t in request.session.get(key, []) if now - t < window_seconds]
+    if len(stamps) >= limit:
+        request.session[key] = stamps
+        return True
+    stamps.append(now)
+    request.session[key] = stamps
+    return False
+
+
+def _json_body(request):
+    try:
+        return json.loads(request.body.decode('utf-8') or '{}')
+    except (ValueError, UnicodeDecodeError):
+        return None
+
+
+@require_POST
+def chat_api(request):
+    data = _json_body(request)
+    if not isinstance(data, dict):
+        return JsonResponse({'error': 'Invalid request.'}, status=400)
+
+    raw = data.get('messages') or []
+    history = []
+    for m in raw[-12:]:
+        if not isinstance(m, dict):
+            continue
+        role = 'model' if m.get('role') in ('bot', 'model', 'assistant') else 'user'
+        text = str(m.get('text', ''))[:1000].strip()
+        if text:
+            history.append({'role': role, 'text': text})
+    # Gemini expects the conversation to start with the user and end with the user
+    while history and history[0]['role'] != 'user':
+        history.pop(0)
+    if not history or history[-1]['role'] != 'user':
+        return JsonResponse({'error': 'Please type a message.'}, status=400)
+
+    if _rate_limited(request, 'chat_stamps', limit=25, window_seconds=600):
+        return JsonResponse({
+            'reply': "You're sending messages very fast 🙂 Please wait a few minutes — or reach Salman directly on [WhatsApp](https://wa.me/923710282405).",
+            'source': 'limit',
+        })
+
+    question = history[-1]['text']
+    try:
+        reply = ai.generate(ai.chatbot_system_prompt(), history, max_tokens=500, temperature=0.6)
+        source = 'gemini'
+    except ai.AIUnavailable as exc:
+        logger.info("Chatbot using offline answers: %s", exc)
+        reply = ai.offline_answer(question)
+        source = 'offline'
+    except Exception:
+        logger.exception("Chatbot crashed")
+        reply = ai.offline_answer(question)
+        source = 'offline'
+    return JsonResponse({'reply': reply, 'source': source})
+
+
+RESUME_TASKS = {
+    'summary': (
+        "Rewrite this as a strong professional resume summary (2–4 sentences, first person implied, no 'I'). "
+        "Keep every fact; don't invent numbers, employers or skills. Return only the summary text."
+    ),
+    'bullets': (
+        "Rewrite these job/project notes as 3–5 concise resume bullet points. Start each with a strong action verb, "
+        "keep all facts, don't invent metrics. Return ONLY the bullets, one per line, each starting with '- '."
+    ),
+    'skills': (
+        "Clean up this skills list for a resume: fix spelling and capitalisation, remove duplicates, group similar items. "
+        "Return ONLY a comma-separated list."
+    ),
+}
+
+
+@require_POST
+def resume_ai_api(request):
+    data = _json_body(request)
+    if not isinstance(data, dict):
+        return JsonResponse({'error': 'Invalid request.'}, status=400)
+    task = data.get('task')
+    text = str(data.get('text', ''))[:3000].strip()
+    role = str(data.get('role', ''))[:150].strip()
+    if task not in RESUME_TASKS:
+        return JsonResponse({'error': 'Unknown task.'}, status=400)
+    if len(text) < 3:
+        return JsonResponse({'error': 'Write something first, then let AI improve it.'}, status=400)
+    if not ai.is_configured():
+        return JsonResponse({'error': 'AI is not set up on this site yet.'}, status=503)
+    if _rate_limited(request, 'resume_ai_stamps', limit=15, window_seconds=600):
+        return JsonResponse({'error': 'Too many AI requests — please wait a few minutes.'}, status=429)
+
+    system = ("You are an expert resume writer. Write in clear, professional English. "
+              "Output plain text only — no markdown headings, no quotes, no commentary.")
+    prompt = RESUME_TASKS[task] + (f"\n\nTarget role: {role}" if role else "") + f"\n\nText:\n{text}"
+    try:
+        result = ai.generate(system, [{'role': 'user', 'text': prompt}], max_tokens=500, temperature=0.4)
+    except ai.AIUnavailable:
+        return JsonResponse({'error': 'AI is busy right now (free limit reached?). Please try again later.'}, status=503)
+    return JsonResponse({'result': result.strip().strip('"')})
+
+
+def resume_builder(request):
+    """Free resume builder. 'Load sample' fills it with the site owner's real data."""
+    profile = Profile.objects.first()
+    sample = {
+        'name': getattr(profile, 'full_name', '') or 'Raja Salman Nadeem',
+        'title': getattr(profile, 'role_title', '') or 'Full-Stack Developer & UI/UX Designer',
+        'email': getattr(profile, 'email', '') or 'rajasalman044164@gmail.com',
+        'phone': '+92 371 0282405',
+        'location': getattr(profile, 'location', '') or 'Karachi, Pakistan',
+        'website': request.build_absolute_uri('/'),
+        'linkedin': getattr(profile, 'linkedin_url', '') or '',
+        'summary': getattr(profile, 'bio', '') or '',
+        'experience': [
+            {
+                'role': e.role, 'company': e.company,
+                'start': e.start_date.strftime('%b %Y'),
+                'end': 'Present' if e.is_current() else e.end_date.strftime('%b %Y'),
+                'details': e.description,
+            } for e in Experience.objects.all()
+        ],
+        'education': [
+            {
+                'degree': e.degree, 'school': e.institution,
+                'start': e.start_date.strftime('%Y'),
+                'end': 'Present' if e.is_current() else e.end_date.strftime('%Y'),
+                'details': e.description,
+            } for e in Education.objects.all()
+        ],
+        'skills': ', '.join(s.name for s in Skill.objects.all()),
+        'projects': [
+            {'name': p.title, 'link': p.live_url or p.github_url, 'details': p.short_description}
+            for p in Project.objects.all()[:4]
+        ],
+        'languages': 'English, Urdu',
+    }
+    return render(request, 'resume_builder.html', {
+        'profile': profile,
+        'sample_resume': sample,
+        'ai_enabled': ai.is_configured(),
+    })

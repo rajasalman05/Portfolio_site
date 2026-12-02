@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ project.title }} — {{ profile.full_name|default:"Raja Salman Nadeem" }}{% endblock %}
+{% block meta_description %}{{ project.short_description }}{% endblock %}
+
+{% block content %}
+<main class="page">
+  <article class="section">
+    <div class="container container--narrow">
+      <p class="back-link reveal"><a href="{% url 'index' %}#projects">← All projects</a></p>
+
+      <span class="section__eyebrow reveal">Case study{% if project.featured %} · ★ Featured{% endif %}</span>
+      <h1 class="post__title reveal" style="--d: 1">{{ project.title }}</h1>
+      <p class="post__lead reveal" style="--d: 2">{{ project.short_description }}</p>
+
+      <div class="project-meta reveal" style="--d: 3">
+        <div class="chips">
+          {% for t in project.tech_list %}<span class="chip">{{ t }}</span>{% endfor %}
+        </div>
+        <div class="project-meta__actions">
+          {% if project.live_url %}<a href="{{ project.live_url }}" target="_blank" rel="noopener" class="btn btn--primary btn--sm">Live demo ↗</a>{% endif %}
+          {% if project.github_url %}<a href="{{ project.github_url }}" target="_blank" rel="noopener" class="btn btn--ghost btn--sm">View code ↗</a>{% endif %}
+        </div>
+      </div>
+
+      <div class="post__cover reveal" style="--d: 3">
+        {% if project.image %}
+          <img src="{{ project.image.url }}" alt="{{ project.title }}">
+        {% else %}
+          <img src="{% static project.demo_image %}" alt="{{ project.title }} preview">
+        {% endif %}
+      </div>
+
+      <div class="post__content reveal">{{ project.description|linebreaks }}</div>
+
+      <nav class="pager" aria-label="More projects">
+        {% if prev_project %}
+          <a href="{% url 'project_detail' prev_project.slug %}" class="pager__link card spotlight"><small>← Previous</small><strong>{{ prev_project.title }}</strong></a>
+        {% else %}<span></span>{% endif %}
+        {% if next_project %}
+          <a href="{% url 'project_detail' next_project.slug %}" class="pager__link pager__link--next card spotlight"><small>Next →</small><strong>{{ next_project.title }}</strong></a>
+        {% endif %}
+      </nav>
+
+      <div class="cta-strip card reveal">
+        <div>
+          <h3>Want something like this?</h3>
+          <p>I can design and build it for you.</p>
+        </div>
+        <a href="{% url 'index' %}#contact" class="btn btn--primary magnetic">Start a project →</a>
+      </div>
+    </div>
+  </article>
+</main>
+{% endblock %}

@@ -68,6 +68,12 @@ class Project(models.Model):
     def tech_list(self):
         return [t.strip() for t in self.tech_stack.split(',') if t.strip()]
 
+    DEMO_IMAGE_COUNT = 6
+
+    def demo_image(self):
+        """Static placeholder image shown until a real image is uploaded in admin."""
+        return f"images/projects/demo-{(self.pk or 0) % self.DEMO_IMAGE_COUNT + 1}.svg"
+
 
 class Experience(models.Model):
     role = models.CharField(max_length=120)

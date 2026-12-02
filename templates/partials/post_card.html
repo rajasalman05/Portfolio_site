@@ -1,0 +1,15 @@
+<a href="{% url 'blog_detail' post.slug %}" class="post-card card reveal spotlight" data-search="{{ post.title|lower }} {{ post.excerpt|lower }}" style="--d: {{ forloop.counter0 }}">
+  <div class="post-card__media">
+    {% if post.cover_image %}
+      <img src="{{ post.cover_image.url }}" alt="{{ post.title }}" loading="lazy">
+    {% else %}
+      <div class="project__placeholder"><span>{{ post.title|slice:":1"|upper }}</span></div>
+    {% endif %}
+  </div>
+  <div class="post-card__body">
+    <span class="post-card__date mono">{{ post.published_at|date:"d M Y" }}{% if post.reading_time %} · {{ post.reading_time }} min read{% endif %}</span>
+    <h3>{{ post.title }}</h3>
+    <p>{{ post.excerpt }}</p>
+    <span class="post-card__more">Read article →</span>
+  </div>
+</a>
