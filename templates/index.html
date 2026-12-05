@@ -33,7 +33,7 @@
             Let's work together
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a href="{% if profile.resume %}{{ profile.resume.url }}{% else %}{% static 'resume/rsn_cv.pdf' %}{% endif %}" class="btn btn--ghost magnetic" download>
+          <a href="{% static 'resume/rsn_cv.pdf' %}" class="btn btn--ghost magnetic" download="Raja_Salman_Nadeem_CV.pdf" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
             Download CV
           </a>

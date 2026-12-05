@@ -4,7 +4,8 @@ import re
 import time
 
 from django.http import HttpResponse, JsonResponse
-from django.views.decorators.http import require_POST
+from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_GET, require_POST
 from django.shortcuts import render, redirect, get_object_or_404
 from django.utils.html import strip_tags
 from django.contrib import messages
@@ -182,6 +183,7 @@ def _json_body(request):
         return None
 
 
+@csrf_exempt  # read-only AI answer; rate-limited per session
 @require_POST
 def chat_api(request):
     data = _json_body(request)
@@ -240,6 +242,7 @@ RESUME_TASKS = {
 }
 
 
+@csrf_exempt  # read-only AI rewrite; rate-limited per session
 @require_POST
 def resume_ai_api(request):
     data = _json_body(request)
@@ -306,4 +309,15 @@ def resume_builder(request):
         'profile': profile,
         'sample_resume': sample,
         'ai_enabled': ai.is_configured(),
+    })
+
+
+@require_GET
+def ai_status(request):
+    """Quick health check: open /api/ai-status/ in a browser to see if AI is set up."""
+    import os
+    return JsonResponse({
+        'chatbot': 'ok',
+        'gemini_key_set': ai.is_configured(),
+        'model': os.environ.get('GEMINI_MODEL', '').strip() or ai.DEFAULT_MODEL,
     })

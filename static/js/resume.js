@@ -369,8 +369,10 @@
         credentials: 'same-origin',
         body: JSON.stringify({ task: btn.dataset.ai, text: getText(), role: state.title }),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.result) throw new Error(data.error || 'AI request failed');
+      const raw = await res.text();
+      let data = {};
+      try { data = JSON.parse(raw); } catch (e) {}
+      if (!res.ok || !data.result) throw new Error(data.error || `AI request failed (HTTP ${res.status})`);
       setText(data.result);
       changed();
       toast('AI updated it ✓ — edit it however you like');
