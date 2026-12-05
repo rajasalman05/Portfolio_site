@@ -175,9 +175,14 @@
         credentials: 'same-origin',
         body: JSON.stringify({ messages: history.slice(-12) }),
       });
-      const data = await res.json().catch(() => ({}));
+      const raw = await res.text();
+      let data = {};
+      try { data = JSON.parse(raw); } catch (e) { /* server sent an HTML error page */ }
       typing.remove();
-      if (!res.ok || !data.reply) throw new Error(data.error || `HTTP ${res.status}`);
+      if (!res.ok || !data.reply) {
+        console.error('[RSN chat] server error', res.status, raw.slice(0, 300));
+        throw new Error(data.error || `HTTP ${res.status}`);
+      }
       history.push({ role: 'bot', text: data.reply });
       addBubble('bot', data.reply);
       save();
@@ -186,7 +191,8 @@
       typing.remove();
       history.pop(); // let them retry the same question
       save();
-      addBubble('bot', "Sorry, I couldn't reach the server just now. Please try again — or message Salman on [WhatsApp](https://wa.me/923710282405).", 'msg--error');
+      console.error('[RSN chat]', err);
+      addBubble('bot', `Sorry, I couldn't reach the server just now (${String(err.message || err).slice(0, 60)}). Please try again — or message Salman on [WhatsApp](https://wa.me/923710282405).`, 'msg--error');
       statusEl.textContent = 'Connection problem';
       input.value = text; autosize();
     } finally {

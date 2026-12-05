@@ -34,7 +34,26 @@ RAILWAY_HOSTNAME = os.environ.get('RAILWAY_PUBLIC_DOMAIN')
 if RAILWAY_HOSTNAME:
     ALLOWED_HOSTS.append(RAILWAY_HOSTNAME)
 
-CSRF_TRUSTED_ORIGINS = [f'https://{h}' for h in ALLOWED_HOSTS if h not in ('127.0.0.1', 'localhost')]
+ALLOWED_HOSTS = [h.strip() for h in ALLOWED_HOSTS if h.strip()]
+
+
+def _trusted_origin(host):
+    # ".example.com" in ALLOWED_HOSTS means "example.com and all subdomains"
+    if host.startswith('.'):
+        return [f'https://{host[1:]}', f'https://*{host}']
+    return [f'https://{host}']
+
+
+CSRF_TRUSTED_ORIGINS = [
+    origin
+    for h in ALLOWED_HOSTS if h not in ('127.0.0.1', 'localhost', '*')
+    for origin in _trusted_origin(h)
+]
+
+# Render/Railway terminate HTTPS at their proxy and forward plain HTTP to Django.
+# This header tells Django the original request was HTTPS, so CSRF checks
+# (contact form, chatbot, resume AI) match the browser's https:// origin.
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 INSTALLED_APPS = [
     'django.contrib.staticfiles',
