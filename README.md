@@ -122,14 +122,15 @@ requirements.txt me shamil hain, plus ek `Procfile` bhi diya hua hai.
    - `SECRET_KEY` → koi bhi random lambi string
    - `DEBUG` → `False`
    - `ALLOWED_HOSTS` → `.railway.app` (ya apna custom domain baad me)
+   - `GEMINI_API_KEY` → AI chatbot aur resume builder ke liye (neeche "AI features" dekho)
 6. Deploy hote hi Railway `Procfile` ko detect karke `release` command
    (migrations) aur `web` command (gunicorn) khud chala dega.
 7. Deploy ke baad Railway ke shell/console se ek baar chalao:
    ```bash
    python manage.py createsuperuser
    python manage.py seed_data
-   python manage.py collectstatic --noinput
    ```
+   (`collectstatic` ab `Procfile` ki `web` command har deploy par khud chala deti hai.)
 
 ### Render par deploy karna
 1. [render.com](https://render.com) par GitHub se login karo, repo push karo (jaise upar).
@@ -139,7 +140,7 @@ requirements.txt me shamil hain, plus ek `Procfile` bhi diya hua hai.
 5. **New → PostgreSQL** se ek database bana lo, uska "Internal Database URL"
    copy karke web service ke environment variable `DATABASE_URL` me daal do.
 6. Environment tab me `SECRET_KEY`, `DEBUG=False`, `ALLOWED_HOSTS` add karo
-   (`ALLOWED_HOSTS` me `.onrender.com` daalo).
+   (`ALLOWED_HOSTS` me `.onrender.com` daalo), aur `GEMINI_API_KEY` bhi.
 7. Deploy ke baad Render Shell se `migrate`, `createsuperuser`, `seed_data`
    chala do (jaise Railway wale step me).
 
@@ -150,6 +151,42 @@ requirements.txt me shamil hain, plus ek `Procfile` bhi diya hua hai.
   set karke Postgres use karo.
 - Har deploy ke baad `python manage.py migrate` chalana na bhoolo (Procfile
   ka `release` step yeh automatically kar deta hai).
+
+## AI features (chatbot + resume builder)
+
+- **RSN Assistant chatbot** — har page par neeche right corner me. Visitors ke
+  sawalon ke jawab admin ke data (profile, skills, projects, experience,
+  education) se deta hai. English, Urdu aur Roman Urdu samajhta hai.
+- **Resume / CV Builder** — `/resume-builder/` par. Live preview, 3 templates,
+  rang, photo, "✨ Improve with AI" buttons, aur free PDF download. Data
+  visitor ke browser me save hota hai.
+
+Dono Google Gemini (free tier) use karte hain. Key sirf server par rehti hai,
+browser tak kabhi nahi jati.
+
+**Setup:**
+1. https://aistudio.google.com/apikey se free key banao.
+2. Local: `.env.example` ki copy `.env` naam se banao aur `GEMINI_API_KEY=`
+   ke aage key paste karo (`.env` gitignore me hai, push nahi hoti).
+3. Production (Railway/Render): Variables / Environment me `GEMINI_API_KEY`
+   add karo.
+4. Optional: `GEMINI_MODEL` (default `gemini-2.5-flash`; limit khatam ho to
+   code khud `gemini-2.5-flash-lite` par chala jata hai).
+
+Key na ho ya free limit khatam ho jaye to chatbot band nahi hota — basic
+offline jawab deta rehta hai. Resume builder ke AI buttons tab disable ho
+jate hain, baaki builder chalta rehta hai.
+
+Spam protection: chatbot 25 messages / 10 min, resume AI 15 requests / 10 min
+per visitor; contact form me honeypot + 30 second cooldown.
+
+## Other features
+
+- `Ctrl + K` (ya `/`) — search palette: sections, projects, posts, actions.
+- `T` — dark/light theme toggle.
+- Har project ka apna page `/projects/<slug>/`; projects ko tech ke hisaab se filter karo.
+- Project ki image upload na ho to `static/images/projects/` ki demo image dikhti hai.
+- Blog search, reading time, share buttons; custom 404 page; `sitemap.xml` aur `robots.txt`.
 
 ## Contact form kaise kaam karta hai
 Form Django ko POST karta hai (`views.py` → `index` view), data
