@@ -316,8 +316,20 @@ def resume_builder(request):
 def ai_status(request):
     """Quick health check: open /api/ai-status/ in a browser to see if AI is set up."""
     import os
-    return JsonResponse({
+    data = {
         'chatbot': 'ok',
         'gemini_key_set': ai.is_configured(),
         'model': os.environ.get('GEMINI_MODEL', '').strip() or ai.DEFAULT_MODEL,
-    })
+    }
+    # /api/ai-status/?test=1 makes one tiny real Gemini call and reports why it
+    # failed (an HTTP status or short reason, never the key).
+    if request.GET.get('test') == '1' and data['gemini_key_set']:
+        if _rate_limited(request, 'ai_test_stamps', limit=5, window_seconds=600):
+            data['test'] = 'rate limited, try again in a few minutes'
+        else:
+            try:
+                ai.generate('Reply with the single word: ok', [{'role': 'user', 'text': 'ping'}], max_tokens=10)
+                data['test'] = 'ok'
+            except ai.AIUnavailable as exc:
+                data['test'] = f'failed: {exc}'
+    return JsonResponse(data)
