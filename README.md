@@ -172,6 +172,9 @@ browser tak kabhi nahi jati.
    add karo.
 4. Optional: `GEMINI_MODEL` (default `gemini-3.8-flash`; model na mile ya limit khatam ho to
    code khud `gemini-3.5-flash-lite` aur doosre models par chala jata hai).
+5. Optional (free fallback): agar Gemini aapke server ki location par block ho (`User location is not
+   supported`), to https://console.groq.com/keys se free key bana kar `GROQ_API_KEY` set karein. Gemini fail
+   hone par chatbot khud Groq use karega. Check: `/api/ai-status/?test=1`.
 
 Key na ho ya free limit khatam ho jaye to chatbot band nahi hota — basic
 offline jawab deta rehta hai. Resume builder ke AI buttons tab disable ho

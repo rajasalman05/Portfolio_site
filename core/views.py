@@ -214,7 +214,7 @@ def chat_api(request):
     question = history[-1]['text']
     try:
         reply = ai.generate(ai.chatbot_system_prompt(), history, max_tokens=500, temperature=0.6)
-        source = 'gemini'
+        source = 'ai'
     except ai.AIUnavailable as exc:
         logger.info("Chatbot using offline answers: %s", exc)
         reply = ai.offline_answer(question)
@@ -318,12 +318,13 @@ def ai_status(request):
     import os
     data = {
         'chatbot': 'ok',
-        'gemini_key_set': ai.is_configured(),
+        'gemini_key_set': ai.gemini_configured(),
+        'groq_key_set': ai.groq_configured(),
         'model': os.environ.get('GEMINI_MODEL', '').strip() or ai.DEFAULT_MODEL,
     }
     # /api/ai-status/?test=1 makes one tiny real Gemini call and reports why it
     # failed (an HTTP status or short reason, never the key).
-    if request.GET.get('test') == '1' and data['gemini_key_set']:
+    if request.GET.get('test') == '1' and ai.is_configured():
         if _rate_limited(request, 'ai_test_stamps', limit=5, window_seconds=600):
             data['test'] = 'rate limited, try again in a few minutes'
         else:
