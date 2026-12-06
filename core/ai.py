@@ -83,7 +83,13 @@ def generate(system_prompt, contents, max_tokens=600, temperature=0.6):
             continue
         if resp.status_code != 200:
             logger.error("Gemini %s error %s: %s", model, resp.status_code, resp.text[:500])
-            raise AIUnavailable(f"Gemini error {resp.status_code}")
+            reason = ""
+            try:
+                err = resp.json().get("error", {})
+                reason = f" {err.get('status', '')}: {str(err.get('message', ''))[:140]}".rstrip(": ")
+            except ValueError:
+                pass
+            raise AIUnavailable(f"Gemini error {resp.status_code}{reason}")
 
         try:
             data = resp.json()
