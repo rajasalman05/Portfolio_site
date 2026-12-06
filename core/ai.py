@@ -37,8 +37,16 @@ class AIUnavailable(Exception):
     """Raised when Gemini can't be used (no key, quota, network...)."""
 
 
-def is_configured():
+def gemini_configured():
     return bool(os.environ.get("GEMINI_API_KEY", "").strip())
+
+
+def groq_configured():
+    return bool(os.environ.get("GROQ_API_KEY", "").strip())
+
+
+def is_configured():
+    return gemini_configured() or groq_configured()
 
 
 def _models_to_try():
@@ -50,11 +58,73 @@ def _models_to_try():
     return chain
 
 
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_MODELS = ["llama-3.3-70b-versatile", "openai/gpt-oss-20b", "llama-3.1-8b-instant"]
+
+
 def generate(system_prompt, contents, max_tokens=600, temperature=0.6):
     """
     contents: list of {"role": "user"|"model", "text": "..."}
-    Returns the reply text. Raises AIUnavailable on any failure.
+    Tries Gemini first, then Groq (if GROQ_API_KEY is set). Returns the reply text.
+    Raises AIUnavailable if no provider could answer.
     """
+    errors = []
+    if gemini_configured():
+        try:
+            return _gemini_generate(system_prompt, contents, max_tokens, temperature)
+        except AIUnavailable as exc:
+            errors.append(f"gemini: {exc}")
+    if groq_configured():
+        try:
+            return _groq_generate(system_prompt, contents, max_tokens, temperature)
+        except AIUnavailable as exc:
+            errors.append(f"groq: {exc}")
+    raise AIUnavailable(" | ".join(errors) or "No AI key is set")
+
+
+def _groq_generate(system_prompt, contents, max_tokens, temperature):
+    api_key = os.environ.get("GROQ_API_KEY", "").strip()
+    messages = [{"role": "system", "content": system_prompt}] + [
+        {"role": "assistant" if c["role"] == "model" else "user", "content": c["text"]}
+        for c in contents
+    ]
+    last_error = None
+    for model in GROQ_MODELS:
+        try:
+            resp = requests.post(
+                GROQ_URL,
+                headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+                json={"model": model, "messages": messages, "max_tokens": max_tokens * 3 if "gpt-oss" in model else max_tokens, "temperature": temperature},
+                timeout=TIMEOUT_SECONDS,
+            )
+        except requests.RequestException as exc:
+            last_error = f"network error: {exc}"
+            logger.warning("Groq %s request failed: %s", model, exc)
+            continue
+        if resp.status_code in (400, 404, 429, 500, 503):
+            detail = ""
+            try:
+                detail = f" - {str(resp.json().get('error', {}).get('message', ''))[:140]}"
+            except ValueError:
+                pass
+            last_error = f"{model} returned {resp.status_code}{detail}"
+            logger.warning("Groq %s returned %s: %s", model, resp.status_code, resp.text[:300])
+            continue
+        if resp.status_code != 200:
+            logger.error("Groq %s error %s: %s", model, resp.status_code, resp.text[:300])
+            raise AIUnavailable(f"Groq error {resp.status_code}")
+        try:
+            text = (resp.json()["choices"][0]["message"].get("content") or "").strip()
+        except (ValueError, KeyError, IndexError, TypeError):
+            last_error = f"{model} unexpected response"
+            continue
+        if text:
+            return text
+        last_error = f"{model} returned an empty reply"
+    raise AIUnavailable(last_error or "All Groq models failed")
+
+
+def _gemini_generate(system_prompt, contents, max_tokens, temperature):
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         raise AIUnavailable("GEMINI_API_KEY is not set")
