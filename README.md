@@ -196,3 +196,15 @@ Form Django ko POST karta hai (`views.py` → `index` view), data
 `ContactMessage` model me save hota hai, aur success/error message
 `django.contrib.messages` se dikhaya jata hai — bina JS/AJAX ke bhi kaam
 karta hai (progressive, dependable).
+
+
+## Contact form emails (Render free plan)
+
+Render ki free service SMTP ports block karti hai, isliye Gmail SMTP wahan nahi chalta. Contact form ab
+**Resend** (HTTPS) se mail bhejta hai:
+
+1. https://resend.com par `rajasalman044164@gmail.com` se sign up karein (free: 100 mail/din).
+2. **API Keys** se key banayein.
+3. Render → Environment mein `RESEND_API_KEY` = wo key.
+
+Har message admin panel (`/admin` → Contact messages) mein bhi save hota hai, mail ho ya na ho.
