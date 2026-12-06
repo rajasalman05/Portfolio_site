@@ -170,8 +170,8 @@ browser tak kabhi nahi jati.
    ke aage key paste karo (`.env` gitignore me hai, push nahi hoti).
 3. Production (Railway/Render): Variables / Environment me `GEMINI_API_KEY`
    add karo.
-4. Optional: `GEMINI_MODEL` (default `gemini-2.5-flash`; limit khatam ho to
-   code khud `gemini-2.5-flash-lite` par chala jata hai).
+4. Optional: `GEMINI_MODEL` (default `gemini-3.8-flash`; model na mile ya limit khatam ho to
+   code khud `gemini-3.5-flash-lite` aur doosre models par chala jata hai).
 
 Key na ho ya free limit khatam ho jaye to chatbot band nahi hota — basic
 offline jawab deta rehta hai. Resume builder ke AI buttons tab disable ho

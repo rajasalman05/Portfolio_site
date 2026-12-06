@@ -20,8 +20,16 @@ from .models import Education, Experience, Profile, Project, Skill
 logger = logging.getLogger(__name__)
 
 API_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-DEFAULT_MODEL = "gemini-2.5-flash"
-FALLBACK_MODEL = "gemini-2.5-flash-lite"
+DEFAULT_MODEL = "gemini-3.8-flash"
+# Tried in order if the first model is missing (404), over quota (429) or busy.
+# The 2.5 models only remain for accounts that already used them, so they go last.
+FALLBACK_MODELS = [
+    "gemini-3.5-flash-lite",
+    "gemini-3.6-flash",
+    "gemini-3.1-flash-lite",
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
+]
 TIMEOUT_SECONDS = 25
 
 
@@ -35,7 +43,11 @@ def is_configured():
 
 def _models_to_try():
     primary = os.environ.get("GEMINI_MODEL", "").strip() or DEFAULT_MODEL
-    return [primary] if primary == FALLBACK_MODEL else [primary, FALLBACK_MODEL]
+    chain = [primary]
+    for m in FALLBACK_MODELS:
+        if m not in chain:
+            chain.append(m)
+    return chain
 
 
 def generate(system_prompt, contents, max_tokens=600, temperature=0.6):
@@ -62,8 +74,11 @@ def generate(system_prompt, contents, max_tokens=600, temperature=0.6):
     for model in _models_to_try():
         body = dict(payload)
         if model.startswith("gemini-2.5-flash"):
-            # Turn off "thinking" on Flash models: faster replies, fewer tokens.
+            # Turn off "thinking" on 2.5 Flash: faster replies, fewer tokens.
             body["generationConfig"] = {**payload["generationConfig"], "thinkingConfig": {"thinkingBudget": 0}}
+        else:
+            # Newer models may spend part of the token budget on thinking, so leave headroom.
+            body["generationConfig"] = {**payload["generationConfig"], "maxOutputTokens": max_tokens * 3}
         try:
             resp = requests.post(
                 API_URL.format(model=model),
@@ -78,7 +93,12 @@ def generate(system_prompt, contents, max_tokens=600, temperature=0.6):
 
         if resp.status_code in (404, 429, 500, 503):
             # model missing / free quota used up / overloaded -> try the next model
-            last_error = f"{model} returned {resp.status_code}"
+            detail = ""
+            try:
+                detail = f" - {str(resp.json().get('error', {}).get('message', ''))[:160]}"
+            except ValueError:
+                pass
+            last_error = f"{model} returned {resp.status_code}{detail}"
             logger.warning("Gemini %s returned %s: %s", model, resp.status_code, resp.text[:300])
             continue
         if resp.status_code != 200:
