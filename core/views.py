@@ -25,6 +25,58 @@ def reading_time(text):
     return max(1, round(words / 200))
 
 
+OWNER_EMAIL = 'rajasalman044164@gmail.com'
+
+
+def _notify_owner(subject, body, reply_to=None):
+    """
+    Email the site owner. Returns True if a provider accepted the message.
+
+    1. Resend over HTTPS (RESEND_API_KEY) - works on Render's free plan, which
+       blocks SMTP ports 25/465/587.
+    2. Gmail SMTP (EMAIL_HOST_USER / EMAIL_HOST_PASSWORD) - fine locally or on paid hosting.
+    """
+    import os
+    import requests
+
+    resend_key = os.environ.get('RESEND_API_KEY', '').strip()
+    if resend_key:
+        try:
+            payload = {
+                'from': os.environ.get('RESEND_FROM', '').strip() or 'RSN Portfolio <onboarding@resend.dev>',
+                'to': [os.environ.get('CONTACT_TO_EMAIL', '').strip() or OWNER_EMAIL],
+                'subject': subject,
+                'text': body,
+            }
+            if reply_to:
+                payload['reply_to'] = [reply_to]
+            resp = requests.post(
+                'https://api.resend.com/emails',
+                headers={'Authorization': f'Bearer {resend_key}', 'Content-Type': 'application/json'},
+                json=payload,
+                timeout=15,
+            )
+            if resp.status_code in (200, 201):
+                return True
+            logger.error("Resend rejected the email: %s %s", resp.status_code, resp.text[:300])
+        except Exception:
+            logger.exception("Resend request failed")
+
+    if settings.EMAIL_HOST_USER and settings.EMAIL_HOST_PASSWORD:
+        try:
+            send_mail(
+                subject=subject,
+                message=body,
+                from_email=settings.DEFAULT_FROM_EMAIL or OWNER_EMAIL,
+                recipient_list=[OWNER_EMAIL],
+                fail_silently=False,
+            )
+            return True
+        except Exception:
+            logger.exception("SMTP send failed")
+    return False
+
+
 def index(request):
     if request.method == 'POST':
         name = request.POST.get('name', '').strip()
@@ -75,21 +127,9 @@ Message:
 ==================================================
 """
 
-            # 3. Crash-Safe Email Sending
-            try:
-                # NOTE: getattr(settings, 'DEFAULT_FROM_EMAIL', 'fallback') never used the
-                # fallback because the attribute always exists (it's just None when
-                # EMAIL_HOST_USER isn't set) — `or` actually falls back correctly.
-                from_email = settings.DEFAULT_FROM_EMAIL or 'rajasalman044164@gmail.com'
-                send_mail(
-                    subject=email_subject,
-                    message=email_body,
-                    from_email=from_email,
-                    recipient_list=['rajasalman044164@gmail.com'],
-                    fail_silently=True,
-                )
-            except Exception:
-                logger.exception("Contact form: failed to send notification email")
+            # 3. Email me — never let a mail problem break the form
+            if not _notify_owner(email_subject, email_body, reply_to=email):
+                logger.error("Contact form: owner notification NOT delivered (message is saved in the admin)")
 
             if saved:
                 request.session['contact_last_sent'] = time.time()
