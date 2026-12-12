@@ -29,16 +29,6 @@ NEW_PROJECTS = [
         'tech_stack': 'Card Templates, Bulk PDF Output, Render',
     },
     {
-        'slug': 'mywora',
-        'title': 'MyWora',
-        'short_description': "Workshop management platform with an admin panel and customer vehicle portals.",
-        'description': (
-            "A platform where workshop owners register their business and get an admin panel. It includes a "
-            "ready-made website (or their own) and automatic vehicle portals for their customers."
-        ),
-        'tech_stack': 'Web Platform, Admin Panel, Customer Portals',
-    },
-    {
         'slug': 'rsn-portfolio',
         'title': 'RSN Portfolio',
         'short_description': "This portfolio website, with animations and a built-in chatbot.",
