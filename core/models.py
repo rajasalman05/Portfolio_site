@@ -70,8 +70,13 @@ class Project(models.Model):
 
     DEMO_IMAGE_COUNT = 6
 
+    # Projects that have their own preview artwork in static/images/projects/.
+    OWN_IMAGES = {'karobar-ai', 'rsn-id-studio', 'rsn-portfolio'}
+
     def demo_image(self):
-        """Static placeholder image shown until a real image is uploaded in admin."""
+        """Static image shown until a real image is uploaded in admin."""
+        if self.slug in self.OWN_IMAGES:
+            return f"images/projects/{self.slug}.svg"
         return f"images/projects/demo-{(self.pk or 0) % self.DEMO_IMAGE_COUNT + 1}.svg"
 
 
@@ -111,6 +116,20 @@ class Education(models.Model):
 
     def is_current(self):
         return self.end_date is None
+
+
+class Certification(models.Model):
+    title = models.CharField(max_length=120)
+    issuer = models.CharField(max_length=150, blank=True, help_text="Institute or organiser, e.g. Professional IT Institute")
+    detail = models.CharField(max_length=200, blank=True, help_text="One short line, e.g. Diploma in Information Technology")
+    status = models.CharField(max_length=40, blank=True, help_text="e.g. In progress, 2026")
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['order', 'id']
+
+    def __str__(self):
+        return self.title
 
 
 class Post(models.Model):

@@ -130,7 +130,7 @@
     <div class="container">
       <div class="section__head reveal">
         <span class="section__eyebrow">02 — Journey</span>
-        <h2 class="section__title">Experience &amp; <span class="gradient-text">Education</span></h2>
+        <h2 class="section__title">Experience, Education &amp; <span class="gradient-text">Certifications</span></h2>
       </div>
 
       <div class="grid-2">
@@ -166,6 +166,22 @@
           </div>
         </div>
       </div>
+
+      {% if certifications %}
+      <div class="certs-block">
+        <h3 class="col-title reveal"><span class="col-title__icon">★</span> Certifications</h3>
+        <div class="certs">
+          {% for c in certifications %}
+            <article class="cert card reveal spotlight" style="--d: {% cycle '0' '1' '2' %}">
+              <h4>{{ c.title }}</h4>
+              {% if c.issuer %}<p class="cert__issuer">{{ c.issuer }}</p>{% endif %}
+              {% if c.detail %}<p class="cert__detail">{{ c.detail }}</p>{% endif %}
+              {% if c.status %}<span class="cert__status{% if c.status == 'In progress' %} is-live{% endif %}">{{ c.status }}</span>{% endif %}
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
     </div>
   </section>
 

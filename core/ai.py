@@ -17,7 +17,7 @@ import time
 
 import requests
 
-from .models import Education, Experience, Profile, Project, Skill
+from .models import Certification, Education, Experience, Profile, Project, Skill
 
 logger = logging.getLogger(__name__)
 
@@ -252,6 +252,10 @@ def portfolio_facts():
             f"{e.role} at {e.company} ({e.start_date:%Y} – {'present' if e.is_current() else f'{e.end_date:%Y}'}): {e.description[:300]}"
             for e in Experience.objects.all()
         ],
+        "certifications": [
+            " - ".join(x for x in (c.title, c.issuer, c.detail, c.status) if x)
+            for c in Certification.objects.all()
+        ],
         "education": [
             f"{e.degree}, {e.institution} ({e.start_date:%Y} – {'present' if e.is_current() else f'{e.end_date:%Y}'})"
             for e in Education.objects.all()
@@ -287,6 +291,8 @@ Work experience:
 {chr(10).join('- ' + x for x in f['experience']) or '- (not listed)'}
 Education:
 {chr(10).join('- ' + x for x in f['education']) or '- (not listed)'}
+Certifications:
+{chr(10).join('- ' + x for x in f['certifications']) or '- (not listed)'}
 Projects:
 {projects}
 
@@ -327,6 +333,9 @@ def offline_answer(question):
         if f["experience"]:
             return "Experience:\n" + "\n".join(f"- {x.split(':')[0]}" for x in f["experience"][:4])
         return f"{first} has {f['years']}+ years of experience in development and design."
+    if has("certif", "diploma", "course", "hackathon"):
+        if f["certifications"]:
+            return "Certifications:\n" + "\n".join(f"- {x}" for x in f["certifications"][:8])
     if has("education", "study", "university", "degree", "parh"):
         if f["education"]:
             return "Education:\n" + "\n".join(f"- {x}" for x in f["education"][:4])

@@ -11,7 +11,7 @@ from django.utils.html import strip_tags
 from django.contrib import messages
 from django.core.mail import send_mail
 from django.conf import settings
-from .models import Profile, Skill, Project, Experience, Education, Post, ContactMessage
+from .models import Profile, Skill, Project, Experience, Education, Certification, Post, ContactMessage
 from . import ai
 
 logger = logging.getLogger(__name__)
@@ -152,6 +152,7 @@ Message:
         'professional_skills': professional_skills,
         'projects': Project.objects.all(),
         'educations': Education.objects.all(),
+        'certifications': Certification.objects.all(),
         'experiences': Experience.objects.all(),
         'posts': Post.objects.filter(is_published=True)[:3],
     }

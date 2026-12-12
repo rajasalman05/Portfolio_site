@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Profile, Skill, Project, Experience, Education, Post, ContactMessage
+from .models import Profile, Skill, Project, Experience, Education, Certification, Post, ContactMessage
 
 
 @admin.register(Profile)
@@ -32,6 +32,12 @@ class ExperienceAdmin(admin.ModelAdmin):
 @admin.register(Education)
 class EducationAdmin(admin.ModelAdmin):
     list_display = ('degree', 'institution', 'start_date', 'end_date', 'order')
+    list_editable = ('order',)
+
+
+@admin.register(Certification)
+class CertificationAdmin(admin.ModelAdmin):
+    list_display = ('title', 'issuer', 'status', 'order')
     list_editable = ('order',)
 
 

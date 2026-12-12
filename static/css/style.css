@@ -340,6 +340,18 @@ button { font: inherit; }
 
 .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
 
+/* Certifications */
+.certs-block { margin-top: 56px; }
+.certs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.cert { padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; }
+.cert h4 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; }
+.cert__issuer { color: var(--accent); font-size: .9rem; font-weight: 500; }
+.cert__detail { color: var(--text-muted); font-size: .9rem; }
+.cert__status { align-self: flex-start; margin-top: 6px; font-family: var(--font-mono); font-size: .75rem; color: var(--text-dim); border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px; }
+.cert__status.is-live { color: var(--green); }
+@media (max-width: 900px) { .certs { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .certs { grid-template-columns: 1fr; } }
+
 /* About bento */
 .bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .bento__main { grid-column: span 4; padding: 36px; }
