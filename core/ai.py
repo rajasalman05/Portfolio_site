@@ -13,6 +13,8 @@ import logging
 import os
 import re
 
+import time
+
 import requests
 
 from .models import Education, Experience, Profile, Project, Skill
@@ -30,7 +32,8 @@ FALLBACK_MODELS = [
     "gemini-2.5-flash",
     "gemini-2.5-flash-lite",
 ]
-TIMEOUT_SECONDS = 25
+TIMEOUT_SECONDS = 8      # per request
+TOTAL_BUDGET_SECONDS = 15  # all providers together; must stay well under the gunicorn worker timeout
 
 
 class AIUnavailable(Exception):
@@ -62,6 +65,16 @@ GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_MODELS = ["llama-3.3-70b-versatile", "openai/gpt-oss-20b", "llama-3.1-8b-instant"]
 
 
+def _request_timeout(deadline):
+    """Seconds this request may take, or None when the shared time budget is spent."""
+    if deadline is None:
+        return TIMEOUT_SECONDS
+    left = deadline - time.monotonic()
+    if left < 1.5:
+        return None
+    return min(TIMEOUT_SECONDS, left)
+
+
 def generate(system_prompt, contents, max_tokens=600, temperature=0.6):
     """
     contents: list of {"role": "user"|"model", "text": "..."}
@@ -69,20 +82,21 @@ def generate(system_prompt, contents, max_tokens=600, temperature=0.6):
     Raises AIUnavailable if no provider could answer.
     """
     errors = []
+    deadline = time.monotonic() + TOTAL_BUDGET_SECONDS
     if gemini_configured():
         try:
-            return _gemini_generate(system_prompt, contents, max_tokens, temperature)
+            return _gemini_generate(system_prompt, contents, max_tokens, temperature, deadline)
         except AIUnavailable as exc:
             errors.append(f"gemini: {exc}")
     if groq_configured():
         try:
-            return _groq_generate(system_prompt, contents, max_tokens, temperature)
+            return _groq_generate(system_prompt, contents, max_tokens, temperature, deadline)
         except AIUnavailable as exc:
             errors.append(f"groq: {exc}")
     raise AIUnavailable(" | ".join(errors) or "No AI key is set")
 
 
-def _groq_generate(system_prompt, contents, max_tokens, temperature):
+def _groq_generate(system_prompt, contents, max_tokens, temperature, deadline=None):
     api_key = os.environ.get("GROQ_API_KEY", "").strip()
     messages = [{"role": "system", "content": system_prompt}] + [
         {"role": "assistant" if c["role"] == "model" else "user", "content": c["text"]}
@@ -90,12 +104,16 @@ def _groq_generate(system_prompt, contents, max_tokens, temperature):
     ]
     last_error = None
     for model in GROQ_MODELS:
+        timeout = _request_timeout(deadline)
+        if timeout is None:
+            last_error = last_error or "time budget used up"
+            break
         try:
             resp = requests.post(
                 GROQ_URL,
                 headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
                 json={"model": model, "messages": messages, "max_tokens": max_tokens * 3 if "gpt-oss" in model else max_tokens, "temperature": temperature},
-                timeout=TIMEOUT_SECONDS,
+                timeout=timeout,
             )
         except requests.RequestException as exc:
             last_error = f"network error: {exc}"
@@ -124,7 +142,7 @@ def _groq_generate(system_prompt, contents, max_tokens, temperature):
     raise AIUnavailable(last_error or "All Groq models failed")
 
 
-def _gemini_generate(system_prompt, contents, max_tokens, temperature):
+def _gemini_generate(system_prompt, contents, max_tokens, temperature, deadline=None):
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         raise AIUnavailable("GEMINI_API_KEY is not set")
@@ -142,6 +160,10 @@ def _gemini_generate(system_prompt, contents, max_tokens, temperature):
 
     last_error = None
     for model in _models_to_try():
+        timeout = _request_timeout(deadline)
+        if timeout is None:
+            last_error = last_error or "time budget used up"
+            break
         body = dict(payload)
         if model.startswith("gemini-2.5-flash"):
             # Turn off "thinking" on 2.5 Flash: faster replies, fewer tokens.
@@ -154,7 +176,7 @@ def _gemini_generate(system_prompt, contents, max_tokens, temperature):
                 API_URL.format(model=model),
                 headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
                 json=body,
-                timeout=TIMEOUT_SECONDS,
+                timeout=timeout,
             )
         except requests.RequestException as exc:
             last_error = f"network error: {exc}"
