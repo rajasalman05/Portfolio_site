@@ -113,6 +113,20 @@ class Education(models.Model):
         return self.end_date is None
 
 
+class Certification(models.Model):
+    title = models.CharField(max_length=120)
+    issuer = models.CharField(max_length=150, blank=True, help_text="Institute or organiser, e.g. Professional IT Institute")
+    detail = models.CharField(max_length=200, blank=True, help_text="One short line, e.g. Diploma in Information Technology")
+    status = models.CharField(max_length=40, blank=True, help_text="e.g. In progress, 2026")
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['order', 'id']
+
+    def __str__(self):
+        return self.title
+
+
 class Post(models.Model):
     title = models.CharField(max_length=200)
     slug = models.SlugField(unique=True)
