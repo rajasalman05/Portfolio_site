@@ -70,8 +70,13 @@ class Project(models.Model):
 
     DEMO_IMAGE_COUNT = 6
 
+    # Projects that have their own preview artwork in static/images/projects/.
+    OWN_IMAGES = {'karobar-ai', 'rsn-id-studio', 'rsn-portfolio'}
+
     def demo_image(self):
-        """Static placeholder image shown until a real image is uploaded in admin."""
+        """Static image shown until a real image is uploaded in admin."""
+        if self.slug in self.OWN_IMAGES:
+            return f"images/projects/{self.slug}.svg"
         return f"images/projects/demo-{(self.pk or 0) % self.DEMO_IMAGE_COUNT + 1}.svg"
 
 
