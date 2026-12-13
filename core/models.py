@@ -71,7 +71,10 @@ class Project(models.Model):
     DEMO_IMAGE_COUNT = 6
 
     # Projects that have their own preview artwork in static/images/projects/.
-    OWN_IMAGES = {'karobar-ai', 'rsn-id-studio', 'rsn-portfolio'}
+    OWN_IMAGES = {
+        'karobar-ai', 'rsn-id-studio', 'rsn-portfolio',
+        'egc-portal', 'hr-management-system', 'ayan-portfolio',
+    }
 
     def demo_image(self):
         """Static image shown until a real image is uploaded in admin."""
