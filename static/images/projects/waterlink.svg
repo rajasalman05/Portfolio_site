@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="WaterLink preview">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#04142a"/><stop offset="1" stop-color="#08304f"/></linearGradient>
+ <linearGradient id="ac" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+ <radialGradient id="g1" cx=".12" cy=".1" r=".6"><stop offset="0" stop-color="#38bdf8" stop-opacity=".42"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+ <radialGradient id="g2" cx=".92" cy=".95" r=".6"><stop offset="0" stop-color="#22d3ee" stop-opacity=".38"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+ <filter id="sh" x="-10%" y="-10%" width="120%" height="135%"><feDropShadow dx="0" dy="28" stdDeviation="28" flood-color="#000" flood-opacity=".55"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#bg)"/><rect width="1600" height="1000" fill="url(#g1)"/><rect width="1600" height="1000" fill="url(#g2)"/>
+<g filter="url(#sh)"><rect x="190" y="110" width="380" height="780" rx="44" fill="#0a1424" stroke="#294867" stroke-width="3" />
+<rect x="204" y="124" width="352" height="752" rx="34" fill="#0b1d33" stroke="none" stroke-width="1" />
+<rect x="330" y="132" width="100" height="20" rx="10" fill="#050c18" stroke="none" stroke-width="1" />
+<rect x="204" y="170" width="352" height="330" rx="0" fill="#0f2d4a" stroke="none" stroke-width="1" />
+<path d="M204 440 C 310 310, 430 440, 556 260" stroke="#1e4a73" stroke-width="14" fill="none"/><path d="M340 170 L 400 500" stroke="#1e4a73" stroke-width="10"/><path d="M300 330 c-26 -34 -26 -54 0 -54 s26 20 0 54z" fill="#22d3ee"/><circle cx="300" cy="286" r="8" fill="#04142a"/><path d="M440 290 c-26 -34 -26 -54 0 -54 s26 20 0 54z" fill="#22d3ee"/><circle cx="440" cy="246" r="8" fill="#04142a"/><path d="M490 430 c-26 -34 -26 -54 0 -54 s26 20 0 54z" fill="#22d3ee"/><circle cx="490" cy="386" r="8" fill="#04142a"/><path d="M360 440 c-26 -34 -26 -54 0 -54 s26 20 0 54z" fill="#22d3ee"/><circle cx="360" cy="396" r="8" fill="#04142a"/><text x="224" y="220" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="26" font-weight="800" fill="#f0f9ff" text-anchor="start" >Nearby suppliers</text>
+<rect x="224" y="530" width="312" height="108" rx="22" fill="#10304f" stroke="#1f4d7a" stroke-width="1.5" />
+<circle cx="274" cy="584" r="30" fill="#0e6ba8"/><path d="M274 564 c-14 18 -16 28 0 34 c16 -6 14 -16 0 -34z" fill="#e0f7ff"/><text x="320" y="576" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#f0f9ff" text-anchor="start" >Pure Drop RO Plant</text>
+<text x="320" y="608" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#7dd3fc" text-anchor="start" >19L bottle  |  Rs 220</text>
+<rect x="224" y="656" width="312" height="108" rx="22" fill="#10304f" stroke="#1f4d7a" stroke-width="1.5" />
+<circle cx="274" cy="710" r="30" fill="#0e6ba8"/><path d="M274 690 c-14 18 -16 28 0 34 c16 -6 14 -16 0 -34z" fill="#e0f7ff"/><text x="320" y="702" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#f0f9ff" text-anchor="start" >Aqua Fresh Filter</text>
+<text x="320" y="734" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#7dd3fc" text-anchor="start" >19L bottle  |  Rs 180</text>
+<rect x="224" y="790" width="312" height="54" rx="27" fill="url(#ac)" stroke="none" stroke-width="1" />
+<text x="380" y="825" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#04243f" text-anchor="middle" >Order water</text>
+</g>
+<g filter="url(#sh)"><rect x="610" y="110" width="380" height="780" rx="44" fill="#0a1424" stroke="#294867" stroke-width="3" />
+<rect x="624" y="124" width="352" height="752" rx="34" fill="#0b1d33" stroke="none" stroke-width="1" />
+<rect x="750" y="132" width="100" height="20" rx="10" fill="#050c18" stroke="none" stroke-width="1" />
+<text x="648" y="222" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="26" font-weight="800" fill="#f0f9ff" text-anchor="start" >Your order</text>
+<text x="648" y="254" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#7dd3fc" text-anchor="start" >2 x 19L bottle  |  Rs 440</text>
+<rect x="644" y="286" width="312" height="200" rx="28" fill="#0f2d4a" stroke="#1f4d7a" stroke-width="1.5" />
+<path d="M800 316 c-52 66 -58 104 0 120 c58 -16 52 -54 0 -120z" fill="url(#ac)"/><text x="800" y="468" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#f0f9ff" text-anchor="middle" >On the way</text>
+<circle cx="670" cy="538" r="13" fill="#22d3ee"/><rect x="667" y="552" width="6" height="48" rx="3" fill="#22d3ee"/><text x="700" y="545" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#e0f2fe" text-anchor="start" >Order placed</text>
+<circle cx="670" cy="614" r="13" fill="#22d3ee"/><rect x="667" y="628" width="6" height="48" rx="3" fill="#22d3ee"/><text x="700" y="621" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#e0f2fe" text-anchor="start" >Vendor confirmed</text>
+<circle cx="670" cy="690" r="13" fill="#22d3ee"/><rect x="667" y="704" width="6" height="48" rx="3" fill="#1b3b5c"/><text x="700" y="697" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#e0f2fe" text-anchor="start" >Out for delivery</text>
+<circle cx="670" cy="766" r="13" fill="#1b3b5c"/><text x="700" y="773" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#6b8aa8" text-anchor="start" >Delivered</text>
+<rect x="644" y="814" width="312" height="54" rx="27" fill="#10304f" stroke="#1f4d7a" stroke-width="1.5" />
+<text x="800" y="848" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#e0f2fe" text-anchor="middle" >Call driver</text>
+</g>
+<rect x="1020" y="190" width="450" height="620" rx="32" fill="#0a2036" stroke="#1f4d7a" stroke-width="2" filter="url(#sh)"/>
+<text x="1056" y="250" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="26" font-weight="800" fill="#f0f9ff" text-anchor="start" >Vendor dashboard</text>
+<text x="1056" y="280" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#7dd3fc" text-anchor="start" >Today</text>
+<rect x="1056" y="306" width="180" height="100" rx="20" fill="#10304f" stroke="#1f4d7a" stroke-width="1.5" />
+<text x="1074" y="340" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#7dd3fc" text-anchor="start" >Orders</text>
+<text x="1074" y="386" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="38" font-weight="800" fill="#22d3ee" text-anchor="start" >46</text>
+<rect x="1251" y="306" width="180" height="100" rx="20" fill="#10304f" stroke="#1f4d7a" stroke-width="1.5" />
+<text x="1269" y="340" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#7dd3fc" text-anchor="start" >Delivered</text>
+<text x="1269" y="386" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="38" font-weight="800" fill="#34d399" text-anchor="start" >38</text>
+<rect x="1060" y="652" width="34" height="88" rx="9" fill="#14436b" stroke="none" stroke-width="1" />
+<rect x="1112" y="608" width="34" height="132" rx="9" fill="#14436b" stroke="none" stroke-width="1" />
+<rect x="1164" y="635" width="34" height="105" rx="9" fill="#14436b" stroke="none" stroke-width="1" />
+<rect x="1216" y="582" width="34" height="158" rx="9" fill="#14436b" stroke="none" stroke-width="1" />
+<rect x="1268" y="617" width="34" height="123" rx="9" fill="#14436b" stroke="none" stroke-width="1" />
+<rect x="1320" y="547" width="34" height="193" rx="9" fill="#14436b" stroke="none" stroke-width="1" />
+<rect x="1372" y="520" width="34" height="220" rx="9" fill="url(#ac)" stroke="none" stroke-width="1" />
+<text x="1056" y="454" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#7dd3fc" text-anchor="start" >Orders this week</text>
+<text x="1056" y="780" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#6b8aa8" text-anchor="start" >Mon</text>
+<text x="1424" y="780" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#6b8aa8" text-anchor="end" >Sun</text>
+</svg>
