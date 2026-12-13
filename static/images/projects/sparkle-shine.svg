@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="Sparkle and Shine preview">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06161a"/><stop offset="1" stop-color="#0e2a33"/></linearGradient>
+ <linearGradient id="ac" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#fcd34d"/></linearGradient>
+ <radialGradient id="g1" cx=".12" cy=".1" r=".6"><stop offset="0" stop-color="#2dd4bf" stop-opacity=".42"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></radialGradient>
+ <radialGradient id="g2" cx=".92" cy=".95" r=".6"><stop offset="0" stop-color="#fcd34d" stop-opacity=".38"/><stop offset="1" stop-color="#fcd34d" stop-opacity="0"/></radialGradient>
+ <filter id="sh" x="-10%" y="-10%" width="120%" height="135%"><feDropShadow dx="0" dy="28" stdDeviation="28" flood-color="#000" flood-opacity=".55"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#bg)"/><rect width="1600" height="1000" fill="url(#g1)"/><rect width="1600" height="1000" fill="url(#g2)"/>
+<rect x="160" y="130" width="1280" height="740" rx="30" fill="#0a1b21" stroke="#1e3f4a" stroke-width="2" filter="url(#sh)"/>
+<rect x="160" y="130" width="1280" height="80" rx="30" fill="#0d242c" stroke="none" stroke-width="1" />
+<path d="M214 150 Q214 170 234 170 Q214 170 214 190 Q214 170 194 170 Q214 170 214 150z" fill="#fcd34d" opacity="1"/><text x="248" y="180" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="26" font-weight="800" fill="#f0fdfa" text-anchor="start" >Sparkle &amp; Shine</text>
+<text x="840" y="180" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#f0fdfa" text-anchor="start" >Services</text>
+<text x="962" y="180" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#82aab3" text-anchor="start" >Pricing</text>
+<text x="1084" y="180" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#82aab3" text-anchor="start" >About</text>
+<text x="1206" y="180" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#82aab3" text-anchor="start" >Contact</text>
+<rect x="1300" y="152" width="110" height="38" rx="19" fill="url(#ac)" stroke="none" stroke-width="1" />
+<text x="1355" y="177" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#06222a" text-anchor="middle" >Book</text>
+<text x="220" y="330" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="62" font-weight="800" fill="#f0fdfa" text-anchor="start" >Spotless spaces,</text>
+<text x="220" y="402" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="62" font-weight="800" fill="#5eead4" text-anchor="start" >every single visit.</text>
+<text x="220" y="454" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#9ec3ca" text-anchor="start" >Home, office and deep cleaning by a trained, careful team.</text>
+<rect x="220" y="490" width="220" height="58" rx="29" fill="url(#ac)" stroke="none" stroke-width="1" />
+<text x="330" y="527" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#06222a" text-anchor="middle" >Get a free quote</text>
+<rect x="460" y="490" width="190" height="58" rx="29" fill="none" stroke="#2b5a66" stroke-width="2" />
+<text x="555" y="527" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#d5f5f0" text-anchor="middle" >See services</text>
+<circle cx="1140" cy="390" r="150" fill="#2dd4bf" opacity=".10"/><circle cx="1140" cy="390" r="95" fill="#fcd34d" opacity=".10"/><path d="M1140 302 Q1140 380 1218 380 Q1140 380 1140 458 Q1140 380 1062 380 Q1140 380 1140 302z" fill="#fcd34d" opacity="1"/><path d="M1030 270 Q1030 300 1060 300 Q1030 300 1030 330 Q1030 300 1000 300 Q1030 300 1030 270z" fill="#5eead4" opacity="1"/><path d="M1240 434 Q1240 470 1276 470 Q1240 470 1240 506 Q1240 470 1204 470 Q1240 470 1240 434z" fill="#5eead4" opacity="1"/><path d="M1235 268 Q1235 290 1257 290 Q1235 290 1235 312 Q1235 290 1213 290 Q1235 290 1235 268z" fill="#fde68a" opacity="1"/><path d="M1040 460 Q1040 480 1060 480 Q1040 480 1040 500 Q1040 480 1020 480 Q1040 480 1040 460z" fill="#fde68a" opacity="1"/><rect x="220" y="600" width="360" height="220" rx="24" fill="#0e242c" stroke="#1e3f4a" stroke-width="1.5" />
+<rect x="244" y="626" width="62" height="62" rx="18" fill="#12373f" stroke="none" stroke-width="1" />
+<path d="M275 637 Q275 657 295 657 Q275 657 275 677 Q275 657 255 657 Q275 657 275 637z" fill="#5eead4" opacity="1"/><text x="244" y="732" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#f0fdfa" text-anchor="start" >Home cleaning</text>
+<text x="244" y="766" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#82aab3" text-anchor="start" >Kitchens, bathrooms, floors</text>
+<text x="244" y="800" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" font-weight="600" fill="#5eead4" text-anchor="start" >Learn more</text>
+<rect x="610" y="600" width="360" height="220" rx="24" fill="#0e242c" stroke="#1e3f4a" stroke-width="1.5" />
+<rect x="634" y="626" width="62" height="62" rx="18" fill="#12373f" stroke="none" stroke-width="1" />
+<path d="M665 637 Q665 657 685 657 Q665 657 665 677 Q665 657 645 657 Q665 657 665 637z" fill="#fcd34d" opacity="1"/><text x="634" y="732" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#f0fdfa" text-anchor="start" >Office cleaning</text>
+<text x="634" y="766" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#82aab3" text-anchor="start" >Desks, carpets, common areas</text>
+<text x="634" y="800" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" font-weight="600" fill="#5eead4" text-anchor="start" >Learn more</text>
+<rect x="1000" y="600" width="360" height="220" rx="24" fill="#0e242c" stroke="#1e3f4a" stroke-width="1.5" />
+<rect x="1024" y="626" width="62" height="62" rx="18" fill="#12373f" stroke="none" stroke-width="1" />
+<path d="M1055 637 Q1055 657 1075 657 Q1055 657 1055 677 Q1055 657 1035 657 Q1055 657 1055 637z" fill="#5eead4" opacity="1"/><text x="1024" y="732" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#f0fdfa" text-anchor="start" >Deep cleaning</text>
+<text x="1024" y="766" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#82aab3" text-anchor="start" >One-time full refresh</text>
+<text x="1024" y="800" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" font-weight="600" fill="#5eead4" text-anchor="start" >Learn more</text>
+</svg>

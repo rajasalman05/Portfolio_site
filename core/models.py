@@ -70,13 +70,26 @@ class Project(models.Model):
 
     DEMO_IMAGE_COUNT = 6
 
-    # Projects that have their own preview artwork in static/images/projects/.
-    OWN_IMAGES = {'karobar-ai', 'rsn-id-studio', 'rsn-portfolio'}
+    # Projects that have their own preview artwork in static/images/projects/ (slug -> file name).
+    OWN_IMAGES = {
+        'karobar-ai': 'karobar-ai',
+        'rsn-id-studio': 'rsn-id-studio',
+        'rsn-portfolio': 'rsn-portfolio',
+        'egc-portal': 'egc-portal',
+        'hr-management-system': 'hr-management-system',
+        'ayan-portfolio': 'ayan-portfolio',
+        'waterlink-water-supply-app': 'waterlink',
+        'waterlink-delivery-app': 'waterlink',
+        'raja-store': 'raja-store',
+        'raja-store-ecommerce': 'raja-store',
+        'sparkle-shine': 'sparkle-shine',
+    }
 
     def demo_image(self):
         """Static image shown until a real image is uploaded in admin."""
-        if self.slug in self.OWN_IMAGES:
-            return f"images/projects/{self.slug}.svg"
+        own = self.OWN_IMAGES.get(self.slug)
+        if own:
+            return f"images/projects/{own}.svg"
         return f"images/projects/demo-{(self.pk or 0) % self.DEMO_IMAGE_COUNT + 1}.svg"
 
 

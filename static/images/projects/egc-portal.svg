@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="EGC Portal preview">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07141a"/><stop offset="1" stop-color="#12202b"/></linearGradient>
+ <linearGradient id="ac" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
+ <radialGradient id="g1" cx=".12" cy=".1" r=".6"><stop offset="0" stop-color="#2dd4bf" stop-opacity=".42"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></radialGradient>
+ <radialGradient id="g2" cx=".92" cy=".95" r=".6"><stop offset="0" stop-color="#fbbf24" stop-opacity=".38"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient>
+ <filter id="sh" x="-10%" y="-10%" width="120%" height="135%"><feDropShadow dx="0" dy="28" stdDeviation="28" flood-color="#000" flood-opacity=".55"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#bg)"/><rect width="1600" height="1000" fill="url(#g1)"/><rect width="1600" height="1000" fill="url(#g2)"/>
+<rect x="130" y="150" width="1340" height="700" rx="32" fill="#0e1b24" stroke="#1f3441" stroke-width="2" filter="url(#sh)"/>
+<rect x="130" y="150" width="250" height="700" rx="32" fill="#0b1720" stroke="none" stroke-width="1" />
+<circle cx="190" cy="212" r="26" fill="url(#ac)"/><text x="190" y="222" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="28" font-weight="800" fill="#06141a" text-anchor="middle" >E</text>
+<text x="228" y="208" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#f1f5f9" text-anchor="start" >EGC Portal</text>
+<text x="228" y="234" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#7a93a3" text-anchor="start" >Admin</text>
+<rect x="150" y="256" width="210" height="52" rx="14" fill="#12303a" stroke="none" stroke-width="1" />
+<circle cx="182" cy="282" r="8" fill="#2dd4bf"/><text x="206" y="289" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#e2f5f2" text-anchor="start" >Dashboard</text>
+<circle cx="182" cy="350" r="8" fill="#2c4352"/><text x="206" y="357" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#8aa3b2" text-anchor="start" >Students</text>
+<circle cx="182" cy="418" r="8" fill="#2c4352"/><text x="206" y="425" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#8aa3b2" text-anchor="start" >Attendance</text>
+<circle cx="182" cy="486" r="8" fill="#2c4352"/><text x="206" y="493" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#8aa3b2" text-anchor="start" >Fees</text>
+<circle cx="182" cy="554" r="8" fill="#2c4352"/><text x="206" y="561" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#8aa3b2" text-anchor="start" >Homework</text>
+<circle cx="182" cy="622" r="8" fill="#2c4352"/><text x="206" y="629" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#8aa3b2" text-anchor="start" >Results</text>
+<text x="430" y="214" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="36" font-weight="800" fill="#f1f5f9" text-anchor="start" >Today</text>
+<text x="430" y="244" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#7a93a3" text-anchor="start" >Class-wise attendance and fee summary</text>
+<rect x="430" y="280" width="230" height="120" rx="22" fill="#12232d" stroke="#26404f" stroke-width="1.5" />
+<text x="452" y="322" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#8aa3b2" text-anchor="start" >Present</text>
+<text x="452" y="374" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="34" font-weight="800" fill="#34d399" text-anchor="start" >186</text>
+<rect x="680" y="280" width="230" height="120" rx="22" fill="#12232d" stroke="#26404f" stroke-width="1.5" />
+<text x="702" y="322" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#8aa3b2" text-anchor="start" >Absent</text>
+<text x="702" y="374" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="34" font-weight="800" fill="#f87171" text-anchor="start" >14</text>
+<rect x="930" y="280" width="230" height="120" rx="22" fill="#12232d" stroke="#26404f" stroke-width="1.5" />
+<text x="952" y="322" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#8aa3b2" text-anchor="start" >On leave</text>
+<text x="952" y="374" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="34" font-weight="800" fill="#fbbf24" text-anchor="start" >5</text>
+<rect x="1180" y="280" width="230" height="120" rx="22" fill="#12232d" stroke="#26404f" stroke-width="1.5" />
+<text x="1202" y="322" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#8aa3b2" text-anchor="start" >Fees due</text>
+<text x="1202" y="374" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="34" font-weight="800" fill="#2dd4bf" text-anchor="start" >Rs 48,500</text>
+<rect x="430" y="430" width="640" height="380" rx="26" fill="#12232d" stroke="#26404f" stroke-width="1.5" />
+<text x="460" y="474" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#f1f5f9" text-anchor="start" >Attendance by class</text>
+<text x="460" y="526" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#8aa3b2" text-anchor="start" >Montessori</text>
+<rect x="600" y="510" width="420" height="18" rx="9" fill="#1b3442" stroke="none" stroke-width="1" />
+<rect x="600" y="510" width="386" height="18" rx="9" fill="url(#ac)" stroke="none" stroke-width="1" />
+<text x="460" y="575" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#8aa3b2" text-anchor="start" >Class 5</text>
+<rect x="600" y="559" width="420" height="18" rx="9" fill="#1b3442" stroke="none" stroke-width="1" />
+<rect x="600" y="559" width="369" height="18" rx="9" fill="url(#ac)" stroke="none" stroke-width="1" />
+<text x="460" y="624" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#8aa3b2" text-anchor="start" >Class 8</text>
+<rect x="600" y="608" width="420" height="18" rx="9" fill="#1b3442" stroke="none" stroke-width="1" />
+<rect x="600" y="608" width="399" height="18" rx="9" fill="url(#ac)" stroke="none" stroke-width="1" />
+<text x="460" y="673" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#8aa3b2" text-anchor="start" >Class 10</text>
+<rect x="600" y="657" width="420" height="18" rx="9" fill="#1b3442" stroke="none" stroke-width="1" />
+<rect x="600" y="657" width="352" height="18" rx="9" fill="url(#ac)" stroke="none" stroke-width="1" />
+<text x="460" y="722" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#8aa3b2" text-anchor="start" >Class 11</text>
+<rect x="600" y="706" width="420" height="18" rx="9" fill="#1b3442" stroke="none" stroke-width="1" />
+<rect x="600" y="706" width="378" height="18" rx="9" fill="url(#ac)" stroke="none" stroke-width="1" />
+<text x="460" y="771" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#8aa3b2" text-anchor="start" >Class 12</text>
+<rect x="600" y="755" width="420" height="18" rx="9" fill="#1b3442" stroke="none" stroke-width="1" />
+<rect x="600" y="755" width="327" height="18" rx="9" fill="url(#ac)" stroke="none" stroke-width="1" />
+<rect x="1100" y="430" width="340" height="380" rx="26" fill="#12232d" stroke="#26404f" stroke-width="1.5" />
+<text x="1128" y="474" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#f1f5f9" text-anchor="start" >Absent today</text>
+<circle cx="1146" cy="522" r="16" fill="#1f3a48"/><rect x="1176" y="510" width="150" height="12" rx="6" fill="#2a4656" stroke="none" stroke-width="1" />
+<rect x="1176" y="530" width="100" height="10" rx="5" fill="#1b3442" stroke="none" stroke-width="1" />
+<rect x="1352" y="514" width="62" height="24" rx="12" fill="#3b1f26" stroke="none" stroke-width="1" />
+<text x="1383" y="532" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#fca5a5" text-anchor="middle" >Absent</text>
+<circle cx="1146" cy="578" r="16" fill="#1f3a48"/><rect x="1176" y="566" width="150" height="12" rx="6" fill="#2a4656" stroke="none" stroke-width="1" />
+<rect x="1176" y="586" width="100" height="10" rx="5" fill="#1b3442" stroke="none" stroke-width="1" />
+<rect x="1352" y="570" width="62" height="24" rx="12" fill="#3b1f26" stroke="none" stroke-width="1" />
+<text x="1383" y="588" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#fca5a5" text-anchor="middle" >Absent</text>
+<circle cx="1146" cy="634" r="16" fill="#1f3a48"/><rect x="1176" y="622" width="150" height="12" rx="6" fill="#2a4656" stroke="none" stroke-width="1" />
+<rect x="1176" y="642" width="100" height="10" rx="5" fill="#1b3442" stroke="none" stroke-width="1" />
+<rect x="1352" y="626" width="62" height="24" rx="12" fill="#3b1f26" stroke="none" stroke-width="1" />
+<text x="1383" y="644" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#fca5a5" text-anchor="middle" >Absent</text>
+<circle cx="1146" cy="690" r="16" fill="#1f3a48"/><rect x="1176" y="678" width="150" height="12" rx="6" fill="#2a4656" stroke="none" stroke-width="1" />
+<rect x="1176" y="698" width="100" height="10" rx="5" fill="#1b3442" stroke="none" stroke-width="1" />
+<rect x="1352" y="682" width="62" height="24" rx="12" fill="#3b1f26" stroke="none" stroke-width="1" />
+<text x="1383" y="700" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#fca5a5" text-anchor="middle" >Absent</text>
+<circle cx="1146" cy="746" r="16" fill="#1f3a48"/><rect x="1176" y="734" width="150" height="12" rx="6" fill="#2a4656" stroke="none" stroke-width="1" />
+<rect x="1176" y="754" width="100" height="10" rx="5" fill="#1b3442" stroke="none" stroke-width="1" />
+<rect x="1352" y="738" width="62" height="24" rx="12" fill="#3b1f26" stroke="none" stroke-width="1" />
+<text x="1383" y="756" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#fca5a5" text-anchor="middle" >Absent</text>
+</svg>
