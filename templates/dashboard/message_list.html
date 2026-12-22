@@ -1,0 +1,16 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Messages{% endblock %}
+{% block content %}
+<div class="head"><div><h1>Messages</h1><p>From the contact form on your website.</p></div></div>
+<div class="tabs"><a href="?show=all" class="{% if show != 'unread' %}on{% endif %}">All</a><a href="?show=unread" class="{% if show == 'unread' %}on{% endif %}">Unread ({{ unread_count }})</a></div>
+<div class="card" style="padding:14px 8px">
+{% if page.object_list %}<table><thead><tr><th>From</th><th class="hide-sm">Subject</th><th style="text-align:right">Received</th></tr></thead><tbody>
+{% for m in page.object_list %}<tr class="row-link {% if not m.is_read %}unread{% endif %}">
+  <td><a href="{% url 'dashboard:message' m.pk %}">{{ m.name }}<div style="color:var(--dim);font-size:13px;font-weight:500">{{ m.email }}</div></a></td>
+  <td class="hide-sm"><a href="{% url 'dashboard:message' m.pk %}">{{ m.subject|default:m.message|truncatechars:70 }}</a></td>
+  <td style="text-align:right;color:var(--dim);white-space:nowrap">{{ m.created_at|date:"d M, h:i A" }}</td></tr>{% endfor %}
+</tbody></table>
+{% if page.has_other_pages %}<div class="pager">{% if page.has_previous %}<a class="btn btn--sm" href="?show={{ show }}&page={{ page.previous_page_number }}">← Newer</a>{% endif %}<span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a class="btn btn--sm" href="?show={{ show }}&page={{ page.next_page_number }}">Older →</a>{% endif %}</div>{% endif %}
+{% else %}<p class="empty">No messages here.</p>{% endif %}
+</div>
+{% endblock %}

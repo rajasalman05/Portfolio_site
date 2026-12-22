@@ -1,0 +1,28 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<div class="head">
+  <div><h1>Hi, {{ profile.full_name|default:request.user.username }}</h1><p>Here's how your portfolio is doing.</p></div>
+  <a href="{% url 'dashboard:project_new' %}" class="btn btn--primary">+ New project</a>
+</div>
+<div class="grid g4" style="margin-bottom:16px">
+  <div class="card stat"><div class="n c1">{{ views_today }}</div><div class="l">Page views today</div></div>
+  <div class="card stat"><div class="n c2">{{ visitors_week }}</div><div class="l">Visitors, last 7 days</div></div>
+  <a href="{% url 'dashboard:messages' %}?show=unread" class="card stat"><div class="n c4">{{ unread_count }}</div><div class="l">Unread messages</div></a>
+  <a href="{% url 'dashboard:projects' %}" class="card stat"><div class="n c3">{{ project_count }}</div><div class="l">Projects</div></a>
+</div>
+<div class="grid g2" style="margin-bottom:16px">
+  <div class="card"><h2>Page views, last 14 days <a href="{% url 'dashboard:visitors' %}">Details →</a></h2>
+    <div class="chart">{% for s in series %}<div class="col"><div class="bar" style="height:{{ s.pct }}%" data-tip="{{ s.day|date:'d M' }} · {{ s.views }} views"></div><span class="d">{{ s.day|date:'d' }}</span></div>{% endfor %}</div>
+  </div>
+  <div class="card"><h2>Top pages this week</h2>
+    {% if top_pages %}<ul class="list">{% for p in top_pages %}<li><span class="k">{{ p.path }}</span><b>{{ p.n }}</b></li>{% endfor %}</ul>
+    {% else %}<p class="empty">No visits yet. They will show here as people open your site.</p>{% endif %}
+  </div>
+</div>
+<div class="card"><h2>Latest messages <a href="{% url 'dashboard:messages' %}">All messages →</a></h2>
+  {% if latest_messages %}<table><tbody>
+  {% for m in latest_messages %}<tr class="row-link {% if not m.is_read %}unread{% endif %}"><td><a href="{% url 'dashboard:message' m.pk %}">{{ m.name }}</a></td><td class="hide-sm"><a href="{% url 'dashboard:message' m.pk %}">{{ m.subject|default:m.message|truncatechars:60 }}</a></td><td style="text-align:right;color:var(--dim)">{{ m.created_at|timesince }} ago</td></tr>{% endfor %}
+  </tbody></table>{% else %}<p class="empty">No messages yet.</p>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% block title %}Dashboard{% endblock %} · RSN Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+<body>
+{% block body %}
+<div class="shell">
+  <aside class="side">
+    <a href="{% url 'dashboard:overview' %}" class="brand"><b>RSN</b><span>Dashboard</span></a>
+    <nav class="nav" aria-label="Dashboard">
+      <a href="{% url 'dashboard:overview' %}" class="{% if active == 'overview' %}on{% endif %}" title="Overview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="t">Overview</span></a>
+      <a href="{% url 'dashboard:projects' %}" class="{% if active == 'projects' %}on{% endif %}" title="Projects">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="t">Projects</span></a>
+      <a href="{% url 'dashboard:messages' %}" class="{% if active == 'messages' %}on{% endif %}" title="Messages">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="t">Messages</span>{% if unread_count %}<span class="pill">{{ unread_count }}</span>{% endif %}</a>
+      <a href="{% url 'dashboard:profile' %}" class="{% if active == 'profile' %}on{% endif %}" title="About me">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="t">About me</span></a>
+      <a href="{% url 'dashboard:skills' %}" class="{% if active == 'skills' %}on{% endif %}" title="Skills">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg><span class="t">Skills</span></a>
+      <a href="{% url 'dashboard:certifications' %}" class="{% if active == 'certifications' %}on{% endif %}" title="Certifications">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m9 14-1.5 7L12 19l4.5 2L15 14"/></svg><span class="t">Certifications</span></a>
+      <a href="{% url 'dashboard:visitors' %}" class="{% if active == 'visitors' %}on{% endif %}" title="Visitors">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg><span class="t">Visitors</span></a>
+    </nav>
+    <div class="side__foot nav">
+      <a href="{% url 'index' %}" target="_blank" rel="noopener" title="View site">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="t">View site</span></a>
+      <form method="post" action="{% url 'dashboard:logout' %}">{% csrf_token %}
+        <button type="submit" class="btn btn--sm" style="width:100%;justify-content:flex-start;background:none;border:0;color:var(--muted);padding:10px 12px" title="Log out">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span class="t">Log out</span></button>
+      </form>
+    </div>
+  </aside>
+  <main class="main">
+    {% for m in messages %}<div class="toast {{ m.tags }}">{{ m }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}
+</body>
+</html>

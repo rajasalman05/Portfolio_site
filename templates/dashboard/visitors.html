@@ -1,0 +1,21 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Visitors{% endblock %}
+{% block content %}
+<div class="head"><div><h1>Visitors</h1><p>Real people only — bots and your own visits while logged in are not counted.</p></div>
+  <div class="tabs" style="margin:0"><a href="?range=7" class="{% if days == 7 %}on{% endif %}">7 days</a><a href="?range=30" class="{% if days == 30 %}on{% endif %}">30 days</a></div></div>
+<div class="grid g4" style="grid-template-columns:repeat(3,1fr);margin-bottom:16px">
+  <div class="card stat"><div class="n c1">{{ total_views }}</div><div class="l">Page views</div></div>
+  <div class="card stat"><div class="n c2">{{ unique_visitors }}</div><div class="l">Visitors</div></div>
+  <div class="card stat"><div class="n c3">{{ mobile_pct }}%</div><div class="l">On mobile</div></div>
+</div>
+<div class="card" style="margin-bottom:16px"><h2>Page views per day</h2>
+  <div class="chart">{% for s in series %}<div class="col"><div class="bar" style="height:{{ s.pct }}%" data-tip="{{ s.day|date:'d M' }} · {{ s.views }} views · {{ s.visitors }} visitors"></div>{% if days == 7 or forloop.counter0|divisibleby:3 %}<span class="d">{{ s.day|date:'d' }}</span>{% else %}<span class="d">&nbsp;</span>{% endif %}</div>{% endfor %}</div>
+</div>
+<div class="grid g2" style="grid-template-columns:1fr 1fr;margin-bottom:16px">
+  <div class="card"><h2>Top pages</h2>{% if top_pages %}<ul class="list">{% for p in top_pages %}<li><span class="k">{{ p.path }}</span><b>{{ p.n }}</b></li>{% endfor %}</ul>{% else %}<p class="empty">No visits yet.</p>{% endif %}</div>
+  <div class="card"><h2>Came from</h2>{% if top_referrers %}<ul class="list">{% for r in top_referrers %}<li><span class="k">{{ r.referrer }}</span><b>{{ r.n }}</b></li>{% endfor %}</ul>{% else %}<p class="empty">No outside websites yet. Direct visits are not listed.</p>{% endif %}</div>
+</div>
+<div class="card" style="padding:14px 8px"><h2 style="padding:0 12px">Recent visits</h2>
+{% if recent %}<table><tbody>{% for v in recent %}<tr><td>{{ v.path }}</td><td class="hide-sm" style="color:var(--dim)">{{ v.referrer|default:"Direct" }}</td><td class="hide-sm"><span class="tag">{{ v.device|capfirst }}</span></td><td style="text-align:right;color:var(--dim);white-space:nowrap">{{ v.created_at|timesince }} ago</td></tr>{% endfor %}</tbody></table>{% else %}<p class="empty">No visits yet.</p>{% endif %}
+</div>
+{% endblock %}

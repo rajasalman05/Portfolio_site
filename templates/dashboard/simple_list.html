@@ -1,0 +1,18 @@
+{% extends "dashboard/base.html" %}
+{% block title %}{{ label }}{% endblock %}
+{% block content %}
+<div class="head"><div><h1>{{ label }}</h1><p>Lower “order” shows first on the website.</p></div></div>
+<div class="card" style="margin-bottom:16px"><h2>Add new</h2>
+  <form method="post" class="inline-form" novalidate>{% csrf_token %}
+    {% for field in form %}<div class="f"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for e in field.errors %}<span class="err">{{ e }}</span>{% endfor %}</div>{% endfor %}
+    <button type="submit" class="btn btn--primary">Add</button>
+  </form>
+</div>
+<div class="card" style="padding:14px 8px">
+{% if rows %}<table><thead><tr>{% for c in cols %}<th {% if not forloop.first %}class="hide-sm"{% endif %}>{{ c|capfirst }}</th>{% endfor %}<th></th></tr></thead><tbody>
+{% for r in rows %}<tr>{% for cell in r.cells %}<td {% if not forloop.first %}class="hide-sm"{% endif %}>{% if forloop.first %}<b>{{ cell }}</b>{% else %}{{ cell|default:"—" }}{% endif %}</td>{% endfor %}
+  <td><div class="actions"><a class="btn btn--sm" href="{% url 'dashboard:'|add:kind|add:'_edit' r.obj.pk %}">Edit</a>
+  <form method="post" action="{% url 'dashboard:'|add:kind|add:'_delete' r.obj.pk %}" onsubmit="return confirm('Delete this?')">{% csrf_token %}<button class="btn btn--sm btn--danger">Delete</button></form></div></td></tr>{% endfor %}
+</tbody></table>{% else %}<p class="empty">Nothing here yet.</p>{% endif %}
+</div>
+{% endblock %}

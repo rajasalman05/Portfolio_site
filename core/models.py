@@ -71,12 +71,20 @@ class Project(models.Model):
     DEMO_IMAGE_COUNT = 6
 
     # Projects that have their own preview artwork in static/images/projects/.
-    OWN_IMAGES = {'karobar-ai', 'rsn-id-studio', 'rsn-portfolio'}
+    OWN_IMAGES = {
+        'karobar-ai': 'karobar-ai.svg',
+        'rsn-id-studio': 'rsn-id-studio.svg',
+        'rsn-portfolio': 'rsn-portfolio.svg',
+        'hr-management-system': 'hr-management-system.webp',
+        'ayan-portfolio': 'ayan-portfolio.webp',
+        'waterlink-delivery-app': 'waterlink-delivery-app.webp',
+        'raja-store-ecommerce': 'raja-store-ecommerce.webp',
+    }
 
     def demo_image(self):
-        """Static image shown until a real image is uploaded in admin."""
+        """Static image shown until a real image is uploaded."""
         if self.slug in self.OWN_IMAGES:
-            return f"images/projects/{self.slug}.svg"
+            return f"images/projects/{self.OWN_IMAGES[self.slug]}"
         return f"images/projects/demo-{(self.pk or 0) % self.DEMO_IMAGE_COUNT + 1}.svg"
 
 
@@ -162,3 +170,18 @@ class ContactMessage(models.Model):
 
     def __str__(self):
         return f"{self.name} - {self.subject or 'No subject'}"
+
+
+class PageView(models.Model):
+    """One public page visit. No raw IP is stored: visitors are a daily anonymous hash."""
+    path = models.CharField(max_length=300)
+    referrer = models.CharField(max_length=200, blank=True, help_text="Referring website (domain only)")
+    device = models.CharField(max_length=10, default='desktop')
+    visitor = models.CharField(max_length=32, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"{self.path} @ {self.created_at:%Y-%m-%d %H:%M}"

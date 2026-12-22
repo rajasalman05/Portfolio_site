@@ -3,7 +3,7 @@ from .models import Post, Project
 
 def command_palette(request):
     """Projects and posts for the Ctrl+K search palette, available on every page."""
-    if request.path.startswith('/admin'):
+    if request.path.startswith(('/admin', '/dashboard')):
         return {}
     try:
         return {

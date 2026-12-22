@@ -1,0 +1,19 @@
+{% extends "dashboard/base.html" %}{% load static %}
+{% block title %}Projects{% endblock %}
+{% block content %}
+<div class="head"><div><h1>Projects</h1><p>Lower “order” shows first. Featured projects get a badge.</p></div>
+  <a href="{% url 'dashboard:project_new' %}" class="btn btn--primary">+ New project</a></div>
+<div class="card" style="padding:14px 8px">
+{% if projects %}<table>
+  <thead><tr><th></th><th>Title</th><th class="hide-sm">Status</th><th class="hide-sm">Order</th><th></th></tr></thead>
+  <tbody>{% for p in projects %}<tr>
+    <td style="width:90px">{% if p.image %}<img class="thumb" src="{{ p.image.url }}" alt="">{% else %}<img class="thumb" src="{% static p.demo_image %}" alt="">{% endif %}</td>
+    <td><a href="{% url 'dashboard:project_edit' p.pk %}" style="font-weight:700">{{ p.title }}</a><div style="color:var(--dim);font-size:13px">{{ p.short_description|truncatechars:70 }}</div></td>
+    <td class="hide-sm">{% if p.live_url %}<span class="tag tag--on">Live</span>{% else %}<span class="tag">No link</span>{% endif %} {% if p.featured %}<span class="tag tag--blue">Featured</span>{% endif %}</td>
+    <td class="hide-sm">{{ p.order }}</td>
+    <td><div class="actions"><a class="btn btn--sm" href="{% url 'dashboard:project_edit' p.pk %}">Edit</a>
+      <form method="post" action="{% url 'dashboard:project_delete' p.pk %}" onsubmit="return confirm('Delete “{{ p.title|escapejs }}”? This cannot be undone.')">{% csrf_token %}<button class="btn btn--sm btn--danger">Delete</button></form></div></td>
+  </tr>{% endfor %}</tbody></table>
+{% else %}<p class="empty">No projects yet. Add your first one.</p>{% endif %}
+</div>
+{% endblock %}

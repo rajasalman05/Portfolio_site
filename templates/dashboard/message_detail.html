@@ -1,0 +1,15 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Message from {{ msg.name }}{% endblock %}
+{% block content %}
+<div class="head"><div><h1>{{ msg.subject|default:"Message" }}</h1><p>{{ msg.created_at|date:"l, d F Y · h:i A" }}</p></div>
+  <a href="{% url 'dashboard:messages' %}" class="btn">← All messages</a></div>
+<div class="card">
+  <dl class="msg-meta"><dt>From</dt><dd>{{ msg.name }}</dd><dt>Email</dt><dd>{{ msg.email }}</dd>{% if msg.phone %}<dt>Phone</dt><dd>{{ msg.phone }}</dd>{% endif %}</dl>
+  <div class="msg-body">{{ msg.message }}</div>
+  <div class="actions" style="justify-content:flex-start;margin-top:18px;flex-wrap:wrap">
+    <a class="btn btn--primary" href="mailto:{{ msg.email|urlencode:'@' }}?subject={{ 'Re: '|add:msg.subject|urlencode }}">Reply by email</a>
+    <form method="post" action="{% url 'dashboard:message_action' msg.pk %}">{% csrf_token %}<button name="action" value="unread" class="btn">Mark unread</button></form>
+    <form method="post" action="{% url 'dashboard:message_action' msg.pk %}" onsubmit="return confirm('Delete this message?')">{% csrf_token %}<button name="action" value="delete" class="btn btn--danger">Delete</button></form>
+  </div>
+</div>
+{% endblock %}

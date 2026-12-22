@@ -208,3 +208,16 @@ Render ki free service SMTP ports block karti hai, isliye Gmail SMTP wahan nahi 
 3. Render → Environment mein `RESEND_API_KEY` = wo key.
 
 Har message admin panel (`/admin` → Contact messages) mein bhi save hota hai, mail ho ya na ho.
+
+## Owner dashboard (`/dashboard/`)
+
+Apna custom admin portal, site ki theme mein. Login wahi superuser hai jo `/admin/` ka hai
+(sirf staff accounts andar ja sakte hain; 5 galat password ke baad 15 minute ka wait).
+
+- **Overview** — aaj ke page views, 7 din ke visitors, unread messages, 14 din ka chart
+- **Projects** — add / edit / delete, image upload (5 MB tak), live link khali chhodo to project bina "Live demo" button ke dikhta hai
+- **Messages** — contact form ke messages, read/unread, reply by email, delete
+- **About me, Skills, Certifications** — website ka content yahin se badlo
+- **Visitors** — page views, unique visitors, mobile %, top pages, kahan se aaye (bots aur aapki apni visits count nahi hoti; IP save nahi hota)
+
+Deploy ke baad `python manage.py migrate` zaroor chalayein (naye `PageView` table aur projects ke liye).
