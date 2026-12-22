@@ -127,10 +127,15 @@ class Education(models.Model):
 
 
 class Certification(models.Model):
+    KIND_CHOICES = [('certification', 'Certification / course'), ('achievement', 'Achievement / hackathon')]
+
+    kind = models.CharField(max_length=20, choices=KIND_CHOICES, default='certification')
     title = models.CharField(max_length=120)
     issuer = models.CharField(max_length=150, blank=True, help_text="Institute or organiser, e.g. Professional IT Institute")
     detail = models.CharField(max_length=200, blank=True, help_text="One short line, e.g. Diploma in Information Technology")
     status = models.CharField(max_length=40, blank=True, help_text="e.g. In progress, 2026")
+    period = models.CharField(max_length=60, blank=True, help_text="e.g. Aug 2025 – Oct 2025, or 30 Nov 2026")
+    highlight = models.CharField(max_length=60, blank=True, help_text="Short badge, e.g. Grade A+ or 12-hour hackathon")
     order = models.PositiveIntegerField(default=0)
 
     class Meta:

@@ -152,7 +152,8 @@ Message:
         'professional_skills': professional_skills,
         'projects': Project.objects.all(),
         'educations': Education.objects.all(),
-        'certifications': Certification.objects.all(),
+        'certifications': Certification.objects.filter(kind='certification'),
+        'achievements': Certification.objects.filter(kind='achievement'),
         'experiences': Experience.objects.all(),
         'posts': Post.objects.filter(is_published=True)[:3],
     }

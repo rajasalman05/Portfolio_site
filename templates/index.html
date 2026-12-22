@@ -130,7 +130,7 @@
     <div class="container">
       <div class="section__head reveal">
         <span class="section__eyebrow">02 — Journey</span>
-        <h2 class="section__title">Experience, Education &amp; <span class="gradient-text">Certifications</span></h2>
+        <h2 class="section__title">Experience, Education &amp; <span class="gradient-text">Achievements</span></h2>
       </div>
 
       <div class="grid-2">
@@ -167,16 +167,42 @@
         </div>
       </div>
 
+      {% if achievements %}
+      <div class="certs-block">
+        <h3 class="col-title reveal"><span class="col-title__icon col-title__icon--svg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span> Achievements &amp; Hackathons</h3>
+        <div class="achievements">
+          {% for a in achievements %}
+            <article class="achv card reveal spotlight" style="--d: {% cycle '0' '1' '2' %}">
+              <div class="achv__top">
+                <span class="achv__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span>
+                {% if a.period %}<span class="achv__date">{{ a.period }}</span>{% endif %}
+              </div>
+              <h4>{{ a.title }}</h4>
+              {% if a.issuer %}<p class="cert__issuer">{{ a.issuer }}</p>{% endif %}
+              {% if a.detail %}<p class="cert__detail">{{ a.detail }}</p>{% endif %}
+              {% if a.highlight %}<span class="cert__chip">{{ a.highlight }}</span>{% endif %}
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
       {% if certifications %}
       <div class="certs-block">
-        <h3 class="col-title reveal"><span class="col-title__icon">★</span> Certifications</h3>
+        <h3 class="col-title reveal"><span class="col-title__icon col-title__icon--svg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m9 14-1.5 7L12 19l4.5 2L15 14"/></svg></span> Certifications &amp; Courses</h3>
         <div class="certs">
           {% for c in certifications %}
             <article class="cert card reveal spotlight" style="--d: {% cycle '0' '1' '2' %}">
-              <h4>{{ c.title }}</h4>
+              <div class="cert__head">
+                <h4>{{ c.title }}</h4>
+                {% if c.highlight %}<span class="cert__chip{% if 'A+' in c.highlight %} cert__chip--gold{% endif %}">{{ c.highlight }}</span>{% endif %}
+              </div>
               {% if c.issuer %}<p class="cert__issuer">{{ c.issuer }}</p>{% endif %}
               {% if c.detail %}<p class="cert__detail">{{ c.detail }}</p>{% endif %}
-              {% if c.status %}<span class="cert__status{% if c.status == 'In progress' %} is-live{% endif %}">{{ c.status }}</span>{% endif %}
+              <div class="cert__foot">
+                {% if c.period %}<span class="cert__period">{{ c.period }}</span>{% endif %}
+                {% if c.status %}<span class="cert__status{% if c.status == 'In progress' %} is-live{% endif %}">{{ c.status }}</span>{% endif %}
+              </div>
             </article>
           {% endfor %}
         </div>

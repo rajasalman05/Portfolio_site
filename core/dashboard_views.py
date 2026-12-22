@@ -198,7 +198,7 @@ def profile_edit(request):
 
 SIMPLE_MODELS = {
     'skills': (Skill, SkillForm, 'Skills', ['name', 'category', 'proficiency', 'order']),
-    'certifications': (Certification, CertificationForm, 'Certifications', ['title', 'issuer', 'status', 'order']),
+    'certifications': (Certification, CertificationForm, 'Certifications & achievements', ['title', 'kind', 'issuer', 'period', 'order']),
 }
 
 
@@ -213,7 +213,7 @@ def simple_list(request, kind):
     rows = []
     for obj in model.objects.all():
         rows.append({'obj': obj, 'cells': [
-            obj.get_category_display() if c == 'category' else getattr(obj, c) for c in cols]})
+            getattr(obj, f'get_{c}_display')() if c in ('category', 'kind') else getattr(obj, c) for c in cols]})
     ctx = _base_ctx(kind)
     ctx.update({'kind': kind, 'label': label, 'cols': cols, 'rows': rows, 'form': form})
     return render(request, 'dashboard/simple_list.html', ctx)

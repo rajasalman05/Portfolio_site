@@ -78,4 +78,4 @@ class SkillForm(forms.ModelForm):
 class CertificationForm(forms.ModelForm):
     class Meta:
         model = Certification
-        fields = ['title', 'issuer', 'detail', 'status', 'order']
+        fields = ['kind', 'title', 'issuer', 'detail', 'period', 'highlight', 'status', 'order']
