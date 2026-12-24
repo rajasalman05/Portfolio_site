@@ -38,7 +38,7 @@
 
   /* ---------- tiny, safe markdown ---------- */
   const escapeHtml = (s) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const safeUrl = (u) => /^(https?:\/\/|\/|#|mailto:)/i.test(u) ? u : '#';
+  const safeUrl = (u) => /^(https?:\/\/|\/(?!\/)|#|mailto:)/i.test(u) ? u : '#';
   const inline = (s) => s
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')

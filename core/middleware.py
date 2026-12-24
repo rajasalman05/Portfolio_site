@@ -11,9 +11,7 @@ SKIP_PREFIXES = ('/admin', '/dashboard', '/static', '/media', '/api', '/robots.t
 BOT_WORDS = ('bot', 'crawl', 'spider', 'slurp', 'curl', 'wget', 'python', 'headless', 'preview', 'monitor', 'uptime')
 
 
-def _client_ip(request):
-    forwarded = request.META.get('HTTP_X_FORWARDED_FOR', '')
-    return forwarded.split(',')[0].strip() if forwarded else request.META.get('REMOTE_ADDR', '')
+from .security import client_ip as _client_ip
 
 
 class VisitorTrackingMiddleware:
@@ -57,3 +55,28 @@ class VisitorTrackingMiddleware:
         device = 'mobile' if any(w in low for w in ('mobile', 'android', 'iphone')) else 'desktop'
 
         PageView.objects.create(path=request.path[:300], referrer=ref_host, device=device, visitor=visitor)
+
+
+class SecurityHeadersMiddleware:
+    """Extra browser protections that don't change how the site looks or works."""
+
+    CSP = "; ".join([
+        "frame-ancestors 'none'",   # nobody can show the site inside their own page
+        "base-uri 'self'",
+        "object-src 'none'",
+        "form-action 'self' https://wa.me https://api.whatsapp.com mailto:",
+        "upgrade-insecure-requests",
+    ])
+    PERMISSIONS = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        response = self.get_response(request)
+        response.setdefault('Content-Security-Policy', self.CSP)
+        response.setdefault('Permissions-Policy', self.PERMISSIONS)
+        if request.path.startswith(('/dashboard', '/admin', '/api')):
+            response['Cache-Control'] = 'no-store'
+            response['X-Robots-Tag'] = 'noindex, nofollow'
+        return response

@@ -41,6 +41,7 @@
     </div>
   </aside>
   <main class="main">
+    {% for w in security_warnings %}<div class="toast error">Security: {{ w }}</div>{% endfor %}
     {% for m in messages %}<div class="toast {{ m.tags }}">{{ m }}</div>{% endfor %}
     {% block content %}{% endblock %}
   </main>

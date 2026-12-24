@@ -17,13 +17,14 @@ if _env_file.exists():
             _k, _v = _line.split('=', 1)
             os.environ.setdefault(_k.strip(), _v.strip().strip('"').strip("'"))
 
-# SECURITY WARNING: keep this secret in production
-SECRET_KEY = os.environ.get(
-    'SECRET_KEY', 'django-insecure-change-this-key-before-deploying-to-production'
-)
-
 # SECURITY WARNING: set DEBUG = False in production
 DEBUG = os.environ.get('DEBUG', 'False') == 'True'
+
+# SECURITY WARNING: keep this secret in production. Set SECRET_KEY in Render > Environment.
+INSECURE_DEFAULT_SECRET_KEY = 'django-insecure-change-this-key-before-deploying-to-production'
+SECRET_KEY = os.environ.get('SECRET_KEY', '').strip() or INSECURE_DEFAULT_SECRET_KEY
+# The dashboard shows a red warning while the site runs on the default key.
+USING_INSECURE_SECRET_KEY = SECRET_KEY == INSECURE_DEFAULT_SECRET_KEY or len(SECRET_KEY) < 40
 
 ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
 
@@ -77,6 +78,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'core.middleware.SecurityHeadersMiddleware',
     'core.middleware.VisitorTrackingMiddleware',
 ]
 
@@ -187,7 +189,24 @@ DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 LOGIN_URL = 'dashboard:login'
 DATA_UPLOAD_MAX_MEMORY_SIZE = 6 * 1024 * 1024
 FILE_UPLOAD_MAX_MEMORY_SIZE = 6 * 1024 * 1024
+# ---------------------------------------------------------------- security
 SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = 'Lax'
+CSRF_COOKIE_SAMESITE = 'Lax'
+SESSION_COOKIE_AGE = 7 * 24 * 60 * 60   # dashboard login lasts a week
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
+SECURE_CROSS_ORIGIN_OPENER_POLICY = 'same-origin'
+X_FRAME_OPTIONS = 'DENY'
 if not DEBUG:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
+    # Browsers remember to use HTTPS only (1 year). Subdomains are not included on purpose.
+    SECURE_HSTS_SECONDS = 31536000
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {'console': {'class': 'logging.StreamHandler'}},
+    'root': {'handlers': ['console'], 'level': 'WARNING'},
+}

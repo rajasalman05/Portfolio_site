@@ -20,7 +20,14 @@ def ensure_admin():
         return
     try:
         from django.contrib.auth import get_user_model
+        from django.contrib.auth.password_validation import validate_password
+        from django.core.exceptions import ValidationError
         User = get_user_model()
+        try:
+            validate_password(password, User(username=username))
+        except ValidationError as exc:
+            logger.error("DJANGO_ADMIN_PASSWORD is too weak (%s); login not changed.", ' '.join(exc.messages))
+            return
         user, created = User.objects.get_or_create(username=username)
         if not created and user.check_password(password) and user.is_superuser:
             return  # already set, nothing to do

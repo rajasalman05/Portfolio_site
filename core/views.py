@@ -5,6 +5,11 @@ import time
 
 from django.http import HttpResponse, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
+from django.contrib.admin.views.decorators import staff_member_required
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
+
+from .security import hit_limit, ip_limited
 from django.views.decorators.http import require_GET, require_POST
 from django.shortcuts import render, redirect, get_object_or_404
 from django.utils.html import strip_tags
@@ -94,6 +99,24 @@ def index(request):
         last_sent = request.session.get('contact_last_sent', 0)
         if time.time() - last_sent < CONTACT_COOLDOWN_SECONDS:
             messages.error(request, "You just sent a message — please wait a few seconds before sending another.")
+            return redirect('/#contact')
+
+        # Spam guard 3: at most 5 messages per hour from one IP (cookies can't reset this).
+        if ip_limited(request, 'contact', limit=5, window_seconds=3600):
+            messages.error(request, "Too many messages from your connection. Please try again later or email directly.")
+            return redirect('/#contact')
+
+        # Keep fields single-line and within the database limits.
+        name = ' '.join(name.split())[:120]
+        subject = ' '.join(subject.split())[:200]
+        phone = ' '.join(phone.split())[:30]
+        message_text = message_text[:5000]
+        try:
+            validate_email(email)
+            if len(email) > 254:
+                raise ValidationError('too long')
+        except ValidationError:
+            messages.error(request, "Please enter a valid email address.")
             return redirect('/#contact')
 
         if name and email and message_text:
@@ -248,7 +271,9 @@ def chat_api(request):
     if not history or history[-1]['role'] != 'user':
         return JsonResponse({'error': 'Please type a message.'}, status=400)
 
-    if _rate_limited(request, 'chat_stamps', limit=25, window_seconds=600):
+    if (_rate_limited(request, 'chat_stamps', limit=25, window_seconds=600)
+            or ip_limited(request, 'chat', limit=40, window_seconds=600)
+            or hit_limit('chat:all', limit=1500, window_seconds=86400)):
         return JsonResponse({
             'reply': "You're sending messages very fast 🙂 Please wait a few minutes — or reach Salman directly on [WhatsApp](https://wa.me/923710282405).",
             'source': 'limit',
@@ -300,7 +325,9 @@ def resume_ai_api(request):
         return JsonResponse({'error': 'Write something first, then let AI improve it.'}, status=400)
     if not ai.is_configured():
         return JsonResponse({'error': 'AI is not set up on this site yet.'}, status=503)
-    if _rate_limited(request, 'resume_ai_stamps', limit=15, window_seconds=600):
+    if (_rate_limited(request, 'resume_ai_stamps', limit=15, window_seconds=600)
+            or ip_limited(request, 'resume_ai', limit=20, window_seconds=600)
+            or hit_limit('resume_ai:all', limit=500, window_seconds=86400)):
         return JsonResponse({'error': 'Too many AI requests — please wait a few minutes.'}, status=429)
 
     system = ("You are an expert resume writer. Write in clear, professional English. "
@@ -356,8 +383,9 @@ def resume_builder(request):
 
 
 @require_GET
+@staff_member_required(login_url='dashboard:login')
 def ai_status(request):
-    """Quick health check: open /api/ai-status/ in a browser to see if AI is set up."""
+    """Quick health check (owner only): log in to /dashboard/, then open /api/ai-status/."""
     import os
     data = {
         'chatbot': 'ok',

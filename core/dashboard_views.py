@@ -1,4 +1,5 @@
 """Owner dashboard at /dashboard/ — projects, messages, about/skills and visitors."""
+import os
 from datetime import timedelta
 
 from django import forms
@@ -16,13 +17,13 @@ from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from .dashboard_forms import CertificationForm, ProfileForm, ProjectForm, SkillForm
-from .middleware import _client_ip
+from .security import client_ip
 from .models import Certification, ContactMessage, PageView, Profile, Project, Skill
 
 staff_required = staff_member_required(login_url='dashboard:login')
 
 LOGIN_LIMIT = 5          # failed tries ...
-LOGIN_WINDOW = 15 * 60   # ... per 15 minutes per IP
+LOGIN_WINDOW = 15 * 60   # ... per 15 minutes, per IP and per username
 
 
 # --------------------------------------------------------------------------- login
@@ -39,11 +40,15 @@ class DashboardLogin(auth_views.LoginView):
     authentication_form = StaffAuthForm
     redirect_authenticated_user = True
 
-    def _key(self):
-        return f"dash-login-fail:{_client_ip(self.request)}"
+    def _keys(self):
+        username = (self.request.POST.get('username') or '').strip().lower()[:150]
+        return [f"dash-login-fail:ip:{client_ip(self.request)}", f"dash-login-fail:user:{username}"]
+
+    def _blocked(self):
+        return any(cache.get(k, 0) >= LOGIN_LIMIT for k in self._keys())
 
     def post(self, request, *args, **kwargs):
-        if cache.get(self._key(), 0) >= LOGIN_LIMIT:
+        if self._blocked():
             form = self.get_form()
             form.errors.clear()
             form.add_error(None, "Too many wrong tries. Please wait 15 minutes and try again.")
@@ -51,12 +56,13 @@ class DashboardLogin(auth_views.LoginView):
         return super().post(request, *args, **kwargs)
 
     def form_invalid(self, form):
-        key = self._key()
-        cache.set(key, cache.get(key, 0) + 1, LOGIN_WINDOW)
+        for key in self._keys():
+            cache.set(key, cache.get(key, 0) + 1, LOGIN_WINDOW)
         return super().form_invalid(form)
 
     def form_valid(self, form):
-        cache.delete(self._key())
+        for key in self._keys():
+            cache.delete(key)
         return super().form_valid(form)
 
     def get_success_url(self):
@@ -67,8 +73,21 @@ class DashboardLogout(auth_views.LogoutView):
     next_page = reverse_lazy('dashboard:login')
 
 
+def _security_warnings():
+    from django.conf import settings
+    warnings = []
+    if getattr(settings, 'USING_INSECURE_SECRET_KEY', False):
+        warnings.append("SECRET_KEY is not set on Render. Add a long random SECRET_KEY in Render > Environment.")
+    if settings.DEBUG:
+        warnings.append("DEBUG is on. Set DEBUG to False in Render > Environment.")
+    if os.environ.get('DJANGO_ADMIN_PASSWORD'):
+        warnings.append("Delete DJANGO_ADMIN_PASSWORD from Render > Environment now that you can log in.")
+    return warnings
+
+
 def _base_ctx(active):
-    return {'active': active, 'unread_count': ContactMessage.objects.filter(is_read=False).count()}
+    return {'active': active, 'unread_count': ContactMessage.objects.filter(is_read=False).count(),
+            'security_warnings': _security_warnings()}
 
 
 # --------------------------------------------------------------------------- overview
