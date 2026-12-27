@@ -79,6 +79,7 @@ class Project(models.Model):
         'ayan-portfolio': 'ayan-portfolio.webp',
         'waterlink-delivery-app': 'waterlink-delivery-app.webp',
         'raja-store-ecommerce': 'raja-store-ecommerce.webp',
+        'rahnuma-ai-education': 'rahnuma-ai-education.webp',
     }
 
     def demo_image(self):
