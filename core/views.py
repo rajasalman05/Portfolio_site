@@ -136,7 +136,7 @@ def index(request):
                 email_subject += f" - {subject}"
 
             email_body = f"""
-New Contact Form Submission from rsnportfolio.site
+New Contact Form Submission from {request.get_host()}
 ==================================================
 
 Sender Name:  {name}
