@@ -76,8 +76,8 @@ class DashboardLogout(auth_views.LogoutView):
 def _security_warnings():
     from django.conf import settings
     warnings = []
-    if getattr(settings, 'USING_INSECURE_SECRET_KEY', False):
-        warnings.append("SECRET_KEY is missing or too short (needs 40+ characters). Set a long random SECRET_KEY in Render > Environment.")
+    if getattr(settings, 'SECRET_KEY_PROBLEM', ''):
+        warnings.append(settings.SECRET_KEY_PROBLEM)
     if settings.DEBUG:
         warnings.append("DEBUG is on. Set DEBUG to False in Render > Environment.")
     if os.environ.get('DJANGO_ADMIN_PASSWORD'):

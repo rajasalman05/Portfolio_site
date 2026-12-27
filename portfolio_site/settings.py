@@ -23,8 +23,14 @@ DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 # SECURITY WARNING: keep this secret in production. Set SECRET_KEY in Render > Environment.
 INSECURE_DEFAULT_SECRET_KEY = 'django-insecure-change-this-key-before-deploying-to-production'
 SECRET_KEY = os.environ.get('SECRET_KEY', '').strip() or INSECURE_DEFAULT_SECRET_KEY
-# The dashboard shows a red warning while the site runs on the default key.
-USING_INSECURE_SECRET_KEY = SECRET_KEY == INSECURE_DEFAULT_SECRET_KEY or len(SECRET_KEY) < 40
+# The dashboard shows a red warning while the key is the default one or clearly weak.
+# (32+ random characters is plenty; Render's "Generate" button gives a key like that.)
+if SECRET_KEY == INSECURE_DEFAULT_SECRET_KEY:
+    SECRET_KEY_PROBLEM = "SECRET_KEY is not set in Render > Environment."
+elif len(SECRET_KEY) < 32 or len(set(SECRET_KEY)) < 10:
+    SECRET_KEY_PROBLEM = f"SECRET_KEY is too weak ({len(SECRET_KEY)} characters). Use Render's Generate button for a new one."
+else:
+    SECRET_KEY_PROBLEM = ''
 
 ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
 
