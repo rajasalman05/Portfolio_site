@@ -1088,3 +1088,5 @@ kbd {
 .scroll-progress { background: var(--accent); }
 .msg--user, .chat__send { color: #11150a; }
 .btn--primary:focus-visible { outline-color: var(--text); }
+
+.studio-hero .hero__canvas { opacity: .45; }
