@@ -9,6 +9,13 @@
         var saved = localStorage.getItem('theme');
         if (saved === 'light') document.documentElement.setAttribute('data-theme', 'light');
       } catch (e) {}
+      // loading intro: once per visit, never for people who turned animations off
+      try {
+        if (!sessionStorage.getItem('introSeen') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('intro');
+          sessionStorage.setItem('introSeen', '1');
+        }
+      } catch (e) {}
     })();
   </script>
   <meta charset="UTF-8">
@@ -32,6 +39,11 @@
 </head>
 
 <body>
+  <div class="intro-screen" id="introScreen" aria-hidden="true">
+    <div class="intro-screen__mark">RSN</div>
+    <div class="intro-screen__count"><span id="introCount">0</span>%</div>
+    <div class="intro-screen__bar"><span id="introBar"></span></div>
+  </div>
   <a href="#main" class="skip-link">Skip to content</a>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="bg-grid" aria-hidden="true"></div>

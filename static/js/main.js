@@ -588,3 +588,90 @@
   };
   setTimeout(step, 700);
 })();
+
+/* ---------- Loading intro: count 0 → 100 then slide away ---------- */
+(() => {
+  const root = document.documentElement;
+  const screen = document.getElementById('introScreen');
+  if (!root.classList.contains('intro') || !screen) return;
+  const num = document.getElementById('introCount');
+  const bar = document.getElementById('introBar');
+  const start = performance.now();
+  const DURATION = 1000;
+  const tick = (now) => {
+    const p = Math.min((now - start) / DURATION, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    num.textContent = Math.round(eased * 100);
+    bar.style.width = (eased * 100) + '%';
+    if (p < 1) return requestAnimationFrame(tick);
+    screen.classList.add('is-done');
+    root.classList.add('intro-done');
+    setTimeout(() => screen.remove(), 900);
+  };
+  requestAnimationFrame(tick);
+})();
+
+/* ---------- Hero: soft 3D tilt / parallax that follows the mouse ---------- */
+(() => {
+  const hero = document.querySelector('.studio-hero');
+  if (!hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return; // laptops only
+  let tx = 0, ty = 0, x = 0, y = 0, raf = null;
+  const loop = () => {
+    x += (tx - x) * 0.08; y += (ty - y) * 0.08;
+    hero.style.setProperty('--mx', x.toFixed(3));
+    hero.style.setProperty('--my', y.toFixed(3));
+    raf = (Math.abs(tx - x) > 0.001 || Math.abs(ty - y) > 0.001) ? requestAnimationFrame(loop) : null;
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+  hero.addEventListener('pointermove', (e) => {
+    const r = hero.getBoundingClientRect();
+    tx = ((e.clientX - r.left) / r.width) * 2 - 1;
+    ty = ((e.clientY - r.top) / r.height) * 2 - 1;
+    kick();
+  });
+  hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; kick(); });
+})();
+
+/* ---------- Section titles: letters scramble into place on scroll ---------- */
+(() => {
+  const titles = document.querySelectorAll('.section__title');
+  if (!titles.length || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#<>_';
+  const scramble = (el) => {
+    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) if (walker.currentNode.nodeValue.trim()) nodes.push(walker.currentNode);
+    const finals = nodes.map(n => n.nodeValue);
+    const total = finals.reduce((a, t) => a + t.length, 0);
+    const DURATION = 800;
+    const start = performance.now();
+    const frame = (now) => {
+      const p = Math.min((now - start) / DURATION, 1);
+      let revealed = Math.floor(p * total);
+      nodes.forEach((n, k) => {
+        const t = finals[k];
+        let out = '';
+        for (let i = 0; i < t.length; i++) {
+          if (revealed > 0 || t[i] === ' ' || t[i] === '\n') { out += t[i]; }
+          else { out += CHARS[(Math.random() * CHARS.length) | 0]; }
+          if (revealed > 0) revealed--;
+        }
+        n.nodeValue = out;
+      });
+      if (p < 1) requestAnimationFrame(frame);
+      else nodes.forEach((n, k) => { n.nodeValue = finals[k]; });
+    };
+    requestAnimationFrame(frame);
+  };
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      obs.unobserve(entry.target);
+      scramble(entry.target);
+    });
+  }, { threshold: 0.5 });
+  titles.forEach(t => obs.observe(t));
+})();

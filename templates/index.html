@@ -11,7 +11,7 @@
     <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
 
     <p class="studio-hero__word" aria-hidden="true">
-      <span class="is-solid">P</span><span>O</span><span>R</span><span>T</span><span>F</span><span>O</span><span>L</span><span>I</span><span class="is-solid">O</span>
+      <span class="is-solid" style="--i:0">P</span><span style="--i:1">O</span><span style="--i:2">R</span><span style="--i:3">T</span><span style="--i:4">F</span><span style="--i:5">O</span><span style="--i:6">L</span><span style="--i:7">I</span><span class="is-solid" style="--i:8">O</span>
     </p>
 
     <img class="studio-hero__portrait" src="{% static 'images/hero-portrait.webp' %}"
@@ -25,6 +25,11 @@
         <span>I build it.</span>
         <span class="is-lime">I ship it.</span>
       </h1>
+      <div class="studio-hero__stats">
+        <div><b data-count="{{ profile.years_experience|default:3 }}">0</b><i>+</i><span>Years experience</span></div>
+        <div><b data-count="{{ projects|length }}">0</b><i>+</i><span>Projects built</span></div>
+        <div><b data-count="{{ coding_skills|length|add:professional_skills.count }}">0</b><span>Skills &amp; tools</span></div>
+      </div>
       <p class="studio-hero__status"><span class="pulse-dot"></span> Available for projects &amp; freelance</p>
     </div>
 
