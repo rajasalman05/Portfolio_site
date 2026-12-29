@@ -9,7 +9,7 @@
     <div class="container container--narrow">
       <p class="back-link reveal"><a href="{% url 'index' %}#projects">← All projects</a></p>
 
-      <span class="section__eyebrow reveal">Case study{% if project.featured %} · ★ Featured{% endif %}</span>
+      <span class="section__eyebrow reveal">Case study{% if project.featured %} · Featured{% endif %}</span>
       <h1 class="post__title reveal" style="--d: 1">{{ project.title }}</h1>
       <p class="post__lead reveal" style="--d: 2">{{ project.short_description }}</p>
 

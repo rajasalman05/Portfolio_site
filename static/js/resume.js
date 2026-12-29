@@ -115,7 +115,7 @@
                 : `<input data-list-field="${key}" placeholder="${esc(ph)}" value="${esc(item[key] || '')}">`}
             </label>`).join('')}
         </div>
-        ${cfg.ai ? `<button type="button" class="rb__ai" data-ai="${cfg.ai}" data-list-ai="details">✨ Write bullet points with AI</button>` : ''}
+        ${cfg.ai ? `<button type="button" class="rb__ai" data-ai="${cfg.ai}" data-list-ai="details">Write bullet points with AI</button>` : ''}
       </div>`).join('');
     setupAiButtons(wrap);
   };
@@ -361,7 +361,7 @@
 
     const original = btn.textContent;
     btn.classList.add('is-loading');
-    btn.textContent = '✨ Writing…';
+    btn.textContent = 'Writing…';
     try {
       const res = await fetch(aiEndpoint, {
         method: 'POST',

@@ -59,10 +59,10 @@
   <div class="marquee" aria-hidden="true">
     <div class="marquee__track">
       {% for i in "12" %}
-        {% for skill in coding_skills %}<span>{{ skill.name }}</span><span class="marquee__dot">✦</span>{% endfor %}
-        {% for skill in professional_skills %}<span>{{ skill.name }}</span><span class="marquee__dot">✦</span>{% endfor %}
+        {% for skill in coding_skills %}<span>{{ skill.name }}</span><span class="marquee__dot">/</span>{% endfor %}
+        {% for skill in professional_skills %}<span>{{ skill.name }}</span><span class="marquee__dot">/</span>{% endfor %}
         {% if not coding_skills and not professional_skills %}
-          <span>Python</span><span class="marquee__dot">✦</span><span>Django</span><span class="marquee__dot">✦</span><span>React</span><span class="marquee__dot">✦</span><span>JavaScript</span><span class="marquee__dot">✦</span><span>UI/UX</span><span class="marquee__dot">✦</span><span>Figma</span><span class="marquee__dot">✦</span><span>Data Science</span><span class="marquee__dot">✦</span>
+          <span>Python</span><span class="marquee__dot">/</span><span>Django</span><span class="marquee__dot">/</span><span>React</span><span class="marquee__dot">/</span><span>JavaScript</span><span class="marquee__dot">/</span><span>UI/UX</span><span class="marquee__dot">/</span><span>Figma</span><span class="marquee__dot">/</span><span>Data Science</span><span class="marquee__dot">/</span>
         {% endif %}
       {% endfor %}
     </div>
@@ -217,7 +217,7 @@
         </div>
 
         <div class="card reveal spotlight" style="--d: 1">
-          <h3 class="col-title"><span class="col-title__icon">✦</span> Professional</h3>
+          <h3 class="col-title"><span class="col-title__icon">/</span> Professional</h3>
           {% for skill in professional_skills %}
             <div class="skill">
               <div class="skill__top">
@@ -257,7 +257,7 @@
               {% else %}
                 <img src="{% static project.demo_image %}" alt="{{ project.title }} preview" loading="lazy">
               {% endif %}
-              {% if project.featured %}<span class="project__badge">★ Featured</span>{% endif %}
+              {% if project.featured %}<span class="project__badge">Featured</span>{% endif %}
             </div>
             <div class="project__body">
               <h3><a href="{% url 'project_detail' project.slug %}" class="project__title-link">{{ project.title }}</a></h3>

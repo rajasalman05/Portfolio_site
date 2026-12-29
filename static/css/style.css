@@ -997,3 +997,94 @@ kbd {
 @media (prefers-reduced-motion: reduce) {
   .sh-cur, .studio-hero__title .is-lime::after, .studio-hero__box .caret-bar { animation: none !important; }
 }
+
+/* =====================================================================
+   STUDIO THEME — the whole site follows the hero: near-black, cream
+   text, lime accent, condensed uppercase headings, mono labels.
+   (Only colours, fonts and a few shapes change; layout stays the same.)
+   ===================================================================== */
+:root {
+  --bg: #0a0c09;
+  --bg-soft: #10130e;
+  --surface: rgba(239, 236, 227, 0.035);
+  --surface-2: rgba(239, 236, 227, 0.07);
+  --border: rgba(239, 236, 227, 0.10);
+  --border-strong: rgba(200, 240, 74, 0.45);
+  --text: #efece3;
+  --text-muted: #a3a99c;
+  --text-dim: #6f766a;
+  --accent: #c8f04a;
+  --accent-2: #ff5a3c;
+  --accent-3: #38bdf8;
+  --green: #c8f04a;
+  --grad: linear-gradient(120deg, #c8f04a 0%, #ddff6e 100%);
+  --glow: rgba(200, 240, 74, 0.14);
+  --font-poster: 'Anton', 'Space Grotesk', Impact, sans-serif;
+  --radius: 14px;
+  --radius-lg: 20px;
+}
+[data-theme="light"] {
+  --bg: #f3f1ea;
+  --bg-soft: #fbfaf6;
+  --surface: rgba(255, 255, 255, 0.7);
+  --surface-2: rgba(17, 20, 13, 0.05);
+  --border: rgba(17, 20, 13, 0.10);
+  --border-strong: rgba(77, 107, 0, 0.45);
+  --text: #11140d;
+  --text-muted: #52574b;
+  --text-dim: #8b9083;
+  --accent: #4d6b00;
+  --accent-2: #d9431f;
+  --accent-3: #0369a1;
+  --green: #4d6b00;
+  --grad: linear-gradient(120deg, #4d6b00 0%, #6b8f00 100%);
+  --glow: rgba(77, 107, 0, 0.14);
+}
+
+/* background: one soft lime glow instead of blue/violet orbs */
+.bg-orb--1 { background: #c8f04a; opacity: .10; }
+.bg-orb--2 { background: #6b8f00; opacity: .10; }
+[data-theme="light"] .bg-orb { opacity: .08; }
+
+/* headings like the hero */
+.section__eyebrow { color: var(--text-muted); letter-spacing: .04em; text-transform: lowercase; }
+.section__eyebrow::before { content: "// "; color: var(--accent); }
+.section__title {
+  font-family: var(--font-poster); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: .98; letter-spacing: .005em;
+}
+.gradient-text, .section__title .gradient-text {
+  background: none; -webkit-background-clip: border-box; background-clip: border-box;
+  -webkit-text-fill-color: currentColor; color: var(--accent); animation: none;
+}
+.col-title { font-family: var(--font-poster); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; }
+
+/* buttons: lime pill like "Selected work" */
+.btn { border-radius: 999px; }
+.btn--primary { background: var(--accent); color: #11150a; }
+.btn--primary:hover { background: #d8ff5e; box-shadow: 0 16px 40px -14px rgba(200, 240, 74, .55); }
+[data-theme="light"] .btn--primary:hover { background: #5c7f00; box-shadow: 0 16px 40px -14px rgba(77, 107, 0, .45); }
+.btn--ghost { border-color: var(--border); }
+.btn--ghost:hover { border-color: var(--border-strong); }
+.navbar__links .navbar__cta:hover { color: #11150a; }
+[data-theme="light"] .navbar__links .navbar__cta:hover { color: #fff; }
+
+/* cards: flatter, lime edge on hover */
+.card:hover { border-color: var(--border-strong); }
+.project__badge { color: #11150a; }
+.cert__chip { color: var(--accent); background: rgba(200, 240, 74, .10); border-color: rgba(200, 240, 74, .30); }
+[data-theme="light"] .cert__chip { background: rgba(77, 107, 0, .08); border-color: rgba(77, 107, 0, .25); }
+.cert::before { background: var(--accent); }
+.achv { background: linear-gradient(160deg, rgba(200, 240, 74, .08), transparent 60%), var(--surface); border-color: rgba(200, 240, 74, .22); }
+[data-theme="light"] .achv { background: linear-gradient(160deg, rgba(77, 107, 0, .07), transparent 60%), var(--surface); border-color: rgba(77, 107, 0, .2); }
+.timeline::before { background: linear-gradient(var(--accent), transparent); }
+
+/* marquee: big condensed words */
+.marquee__track span { font-family: var(--font-poster); font-weight: 400; text-transform: uppercase; font-size: 1.9rem; letter-spacing: .02em; color: var(--text-dim); }
+.marquee__track .marquee__dot { color: var(--accent); font-family: var(--font-mono); font-size: 1.3rem; }
+
+/* small details */
+::selection { background: var(--accent); color: #11150a; }
+.scroll-progress { background: var(--accent); }
+.msg--user, .chat__send { color: #11150a; }
+.btn--primary:focus-visible { outline-color: var(--text); }
