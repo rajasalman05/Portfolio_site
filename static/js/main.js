@@ -566,3 +566,25 @@
   console.log('%c👋 Hi there, fellow developer!', 'font-size:16px;font-weight:bold;color:#38bdf8');
   console.log('%cBuilt by Raja Salman Nadeem with Django + vanilla JS. Press Ctrl+K to search — and try the Konami code 😉', 'color:#94a3b8');
 })();
+
+/* ---------- Studio hero: type the intro into the "Typing" box ---------- */
+(() => {
+  const el = document.getElementById('heroTyped');
+  if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const full = el.textContent.trim();
+  el.setAttribute('aria-label', full);
+  const caret = document.createElement('span');
+  caret.className = 'caret-bar';
+  caret.setAttribute('aria-hidden', 'true');
+  const text = document.createElement('span');
+  text.setAttribute('aria-hidden', 'true');
+  el.textContent = '';
+  el.append(text, caret);
+  let i = 0;
+  const step = () => {
+    i += 1;
+    text.textContent = full.slice(0, i);
+    if (i < full.length) setTimeout(step, full[i - 1] === ' ' ? 45 : 28 + Math.random() * 40);
+  };
+  setTimeout(step, 700);
+})();

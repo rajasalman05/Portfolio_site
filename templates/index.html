@@ -6,72 +6,53 @@
 {% block content %}
 <main>
   <!-- ================= HERO ================= -->
-  <section class="hero" id="top">
-    <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
-    <div class="container hero__grid">
-      <div class="hero__content">
-        <div class="hero__badge reveal">
-          <span class="pulse-dot"></span> Available for projects &amp; freelance
-        </div>
+  <section class="studio-hero" id="top" aria-label="Introduction">
+    <div class="studio-hero__glow" aria-hidden="true"></div>
 
-        <h1 class="hero__title reveal" style="--d: 1">
-          Hi, I'm
-          <span class="gradient-text">{{ profile.full_name|default:"Raja Salman Nadeem" }}</span>
-        </h1>
+    <p class="studio-hero__word" aria-hidden="true">
+      <span class="is-solid">P</span><span>O</span><span>R</span><span>T</span><span>F</span><span>O</span><span>L</span><span>I</span><span class="is-solid">O</span>
+    </p>
 
-        <p class="hero__role reveal" style="--d: 2">
-          <span class="mono">&gt;</span>
-          <span id="typedRole" data-roles="{{ profile.role_title|default:'Full-Stack Developer' }}|UI/UX Designer|Python &amp; Django Developer|Data Science Student"></span><span class="caret" aria-hidden="true"></span>
-        </p>
+    <img class="studio-hero__portrait" src="{% static 'images/hero-portrait.webp' %}"
+         alt="{{ profile.full_name|default:'Raja Salman Nadeem' }}" width="900" height="939" fetchpriority="high">
 
-        <p class="hero__bio reveal" style="--d: 3">
-          {{ profile.tagline|default:"I design and build fast, good-looking web apps — from Figma screens to Django backends and React frontends." }}
-        </p>
+    <div class="studio-hero__left">
+      <p class="studio-hero__kicker">// {{ profile.role_title|default:"full-stack developer"|lower }} · {{ profile.location|default:"Karachi"|lower }}</p>
+      <h1 class="studio-hero__title">
+        <span class="sr-only">{{ profile.full_name|default:"Raja Salman Nadeem" }} — </span>
+        <span>I design it.</span>
+        <span>I build it.</span>
+        <span class="is-lime">I ship it.</span>
+      </h1>
+      <p class="studio-hero__status"><span class="pulse-dot"></span> Available for projects &amp; freelance</p>
+    </div>
 
-        <div class="hero__actions reveal" style="--d: 4">
-          <a href="#contact" class="btn btn--primary magnetic">
-            Let's work together
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a href="{% static 'resume/rsn_cv.pdf' %}" class="btn btn--ghost magnetic" download="Raja_Salman_Nadeem_CV.pdf" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
-            Download CV
-          </a>
-        </div>
-
-        <div class="hero__stats reveal" style="--d: 5">
-          <div class="stat">
-            <span class="stat__num" data-count="{{ profile.years_experience|default:3 }}">0</span><span class="stat__plus">+</span>
-            <span class="stat__label">Years experience</span>
-          </div>
-          <div class="stat">
-            <span class="stat__num" data-count="{{ projects|length }}">0</span><span class="stat__plus">+</span>
-            <span class="stat__label">Projects built</span>
-          </div>
-          <div class="stat">
-            <span class="stat__num" data-count="{{ coding_skills|length|add:professional_skills.count }}">0</span>
-            <span class="stat__label">Skills &amp; tools</span>
-          </div>
-        </div>
+    <div class="studio-hero__right">
+      <div class="studio-hero__box">
+        <span class="studio-hero__box-tag">Typing</span>
+        <i class="h h1"></i><i class="h h2"></i><i class="h h3"></i><i class="h h4"></i>
+        <p id="heroTyped">Hi, I'm Salman. {{ profile.tagline|default:"I design and build fast, good-looking web apps — from Figma screens to Django backends and React frontends." }}</p>
       </div>
-
-      <div class="hero__visual reveal" style="--d: 2">
-        <div class="avatar-frame tilt">
-          <div class="avatar-frame__ring" aria-hidden="true"></div>
-          {% if profile.avatar %}
-            <img src="{{ profile.avatar.url }}" alt="{{ profile.full_name }}" class="avatar-frame__img" width="340" height="340">
-          {% else %}
-            <div class="avatar-frame__img avatar-frame__placeholder">RSN</div>
-          {% endif %}
-          <span class="float-chip float-chip--1">🐍 Python</span>
-          <span class="float-chip float-chip--2">⚛️ React</span>
-          <span class="float-chip float-chip--3">🎨 Figma</span>
-          <span class="float-chip float-chip--4"><span class="pulse-dot"></span> {{ profile.location|default:"Karachi, PK" }}</span>
-        </div>
+      <div class="studio-hero__actions">
+        <a href="#projects" class="sh-btn sh-btn--lime magnetic">Selected work
+          <span class="sh-btn__ico"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a href="#contact" class="sh-btn sh-btn--ghost magnetic">Start a project
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a href="{% static 'resume/rsn_cv.pdf' %}" class="sh-link" download="Raja_Salman_Nadeem_CV.pdf" target="_blank" rel="noopener">Download CV</a>
       </div>
     </div>
 
-    <a href="#about" class="scroll-hint" aria-label="Scroll down"><span></span></a>
+    <!-- playful "people are here" cursors, decoration only -->
+    <div class="sh-cursors" aria-hidden="true">
+      <span class="sh-cur c1" style="--c:#38bdf8"><svg viewBox="0 0 16 16"><path d="M1 1l5 13 2-5 5-2z"/></svg><b>Client</b></span>
+      <span class="sh-cur c2" style="--c:#f5f5f0;--t:#111"><svg viewBox="0 0 16 16"><path d="M1 1l5 13 2-5 5-2z"/></svg><b>Recruiter</b></span>
+      <span class="sh-cur c3" style="--c:#60a5fa"><svg viewBox="0 0 16 16"><path d="M1 1l5 13 2-5 5-2z"/></svg><b>Team</b></span>
+      <span class="sh-cur c4" style="--c:#fb7185"><svg viewBox="0 0 16 16"><path d="M1 1l5 13 2-5 5-2z"/></svg><b>Designer</b></span>
+      <span class="sh-cur c5" style="--c:#facc15;--t:#111"><svg viewBox="0 0 16 16"><path d="M1 1l5 13 2-5 5-2z"/></svg><b>Dev</b></span>
+      <span class="sh-cur c6" style="--c:#d9f99d;--t:#111"><svg viewBox="0 0 16 16"><path d="M1 1l5 13 2-5 5-2z"/></svg><b>You</b></span>
+      <span class="sh-cur c7" style="--c:#fb7185"><svg viewBox="0 0 16 16"><path d="M1 1l5 13 2-5 5-2z"/></svg><b>Salman · typing</b></span>
+    </div>
+
   </section>
 
   <!-- ================= MARQUEE ================= -->
